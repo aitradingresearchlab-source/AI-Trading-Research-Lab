@@ -1,0 +1,649 @@
+{
+  "run": "RESEARCH_RUN_001",
+  "generated_at": "2026-12-05T19:50:19Z",
+  "prereg_sha256": "5185b7079633133173f08b3e1a16d5e8d663d84faafb83cd2a3655b11b842c33",
+  "prereg_audit_hash": "ff850cfb738b0ad9d40ba2a524b0e6ddae40cc9b4d3cca670fce110b7672318d",
+  "settings": {
+    "venue_market": "binance/perp (USDⓈ-M, margem e cotação em USDT)",
+    "assets": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT"
+    ],
+    "timeframes": [
+      "15m",
+      "1h",
+      "4h"
+    ],
+    "initial_capital": 10000,
+    "capital_currency_note": "Pedido: 10.000 USDC. Os perpétuos BTCUSDT/ETHUSDT/SOLUSDT da Binance são cotados e liquidados em USDT. O motor contabiliza tudo na moeda de cotação da série, portanto o capital simulado é 10.000 USDT. USDC e USDT não são tratados como equivalentes e nenhuma conversão é feita (não há série de câmbio USDC/USDT armazenada).",
+    "leverage": 1.0,
+    "direction_default": "long_short",
+    "costs": "padrão do laboratório: taxa taker 5 bps por lado, slippage 2 bps por lado, funding real armazenado; estresse de custos 1,5x/2x/3x feito pelo protocolo",
+    "data_as_of": "2026-12-05T00:00:00Z",
+    "data_end_note": "Candles até 2026-12-04; funding até 2026-11-30 16:00 UTC (API REST de futuros bloqueada com HTTP 451 neste ambiente). O motor recorta perpétuos ao fim do funding.",
+    "history": "maior período armazenado e íntegro: BTC/ETH desde 2020-01-01, SOL desde 2020-09-14 (lançamento do contrato)",
+    "protocol_id": 1,
+    "protocol_sha256": "77945412db0a47cfa7436032467ce5a97bf442bcf9be24bb8855d85601ff2f38",
+    "protocol_mode": "exploratory",
+    "protocol_mode_consequence": "O status máximo possível é APROVADO_EXPLORATORIO. O holdout final (últimos 12 meses) NÃO é avaliado neste modo e permanece intocado. Mudar o modo para 'definitive' é decisão humana com ADR e não será feita por este agente.",
+    "seed": 42,
+    "max_duration_hours": 8,
+    "extra_api_budget_usd": 0
+  },
+  "started_at": "2026-12-05T19:38:08Z",
+  "deadline": "2026-12-06T03:38:08Z",
+  "last_event_at": "2026-12-05T19:45:52Z",
+  "counts": {
+    "APROVADO": 0,
+    "APROVADO_EXPLORATORIO": 0,
+    "REPROVADO": 10,
+    "INCONCLUSIVO": 0,
+    "ERRO": 0
+  },
+  "pending": [],
+  "funnel": {
+    "1": 3,
+    "2": 0,
+    "3": 0,
+    "4": 0
+  },
+  "steps": {
+    "register": {
+      "wall_s": 1.148820161819458,
+      "cpu_s": 1.6077929999999998,
+      "finished_at": "2026-12-05T19:43:05Z"
+    },
+    "validate": {
+      "wall_s": 147.09430146217346,
+      "cpu_s": 349.814859,
+      "max_rss_mb": 1650.04296875,
+      "sessions": 1,
+      "finished_at": "2026-12-05T19:45:39Z"
+    },
+    "analyze": {
+      "wall_s": 6.174198865890503,
+      "cpu_s": 6.914719,
+      "finished_at": "2026-12-05T19:45:52Z"
+    }
+  },
+  "api_cost": {
+    "token_usage_rows": 0,
+    "usd": 0
+  },
+  "hypotheses": [
+    {
+      "key": "H10",
+      "hypothesis_id": 22,
+      "category": "tendência",
+      "strategy": "ema_crossover",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 1,
+      "selected_params": "{\"fast\": 5, \"slow\": 50}",
+      "grid_size": 35,
+      "is_sharpe": 1.4067505198663903,
+      "is_profit_factor": 1.294535481678287,
+      "is_trades": 295,
+      "is_total_return": 46.46096039103104,
+      "is_max_drawdown": 0.7160294013086522,
+      "gate2_p": 0.03796203796203796,
+      "gate2_p_holm_family": 0.6453546453546454,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 0.980791235695856,
+      "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0380 >= 0.01 (N = 1000)",
+      "result_hash": "6ba9d19782fc139880fbec830252c76ca4280d77dcd632d38b353b5993e1d1b3",
+      "registration_hash": "0b46c550cf582529ed37cdb4357df306d6312b70c1c97b2bf3494a7a67fb0d64",
+      "backtest_ids": "{\"in_sample\": 99, \"in_sample_custos_2x\": 100}",
+      "rank": 1,
+      "rationale": "Tendências de semanas em ativos de alta volatilidade como o SOL persistem o bastante para cobrir custos quando seguidas por cruzamento de médias.",
+      "validation_reason": "Gate 2 (Teste de permutação in-sample): p = 0.0380 >= 0.01 (N = 1000)"
+    },
+    {
+      "key": "H01",
+      "hypothesis_id": 13,
+      "category": "momentum",
+      "strategy": "trend_following",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 1,
+      "selected_params": "{\"lookback\": 168, \"threshold\": 0.02, \"trend\": 720}",
+      "grid_size": 24,
+      "is_sharpe": 0.8802267301543911,
+      "is_profit_factor": 1.1416054786441496,
+      "is_trades": 764,
+      "is_total_return": 3.2737541921101387,
+      "is_max_drawdown": 0.5272127687872978,
+      "gate2_p": 0.024975024975024976,
+      "gate2_p_holm_family": 0.47452547452547456,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 0.3089638222760964,
+      "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0250 >= 0.01 (N = 1000)",
+      "result_hash": "5e3e87f78130efabaca4513db97a1d77fb6c04bf17985e7468132ab8b7a369cc",
+      "registration_hash": "006c225eb1efcf1f247584095bec2c8e5c1aa78b3aa1520bdf80c5bd07c3c9ca",
+      "backtest_ids": "{\"in_sample\": 81, \"in_sample_custos_2x\": 82}",
+      "rank": 2,
+      "rationale": "Momentum de série temporal: informação se difunde devagar entre participantes de cripto e o fluxo de fundos segue o desempenho recente, então retornos de 1 a 14 dias tendem a continuar.",
+      "validation_reason": "Gate 2 (Teste de permutação in-sample): p = 0.0250 >= 0.01 (N = 1000)"
+    },
+    {
+      "key": "H09",
+      "hypothesis_id": 21,
+      "category": "regime de mercado",
+      "strategy": "trend_following",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_only",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 1,
+      "selected_params": "{\"lookback\": 168, \"threshold\": 0.0, \"trend\": 960}",
+      "grid_size": 18,
+      "is_sharpe": 0.7997757459779306,
+      "is_profit_factor": 1.2115599439614981,
+      "is_trades": 410,
+      "is_total_return": 1.6249017102668568,
+      "is_max_drawdown": 0.4878988767454442,
+      "gate2_p": 0.1018981018981019,
+      "gate2_p_holm_family": 1.0,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 0.6499777182026274,
+      "reason": "Gate 2 (Teste de permutação in-sample): p = 0.1019 >= 0.01 (N = 1000)",
+      "result_hash": "389847135855e58d09fba42aee96e585075a16995151fb27ba9d11d29b46dc4d",
+      "registration_hash": "24ad341d4de2bdd298e6c2deaa6c8a22d4a158a99c69d3850c15ace28f0f6615",
+      "backtest_ids": "{\"in_sample\": 97, \"in_sample_custos_2x\": 98}",
+      "rank": 3,
+      "rationale": "Retornos de cripto dependem do regime: em regime de alta (preço acima da média de 10 a 40 dias) o prêmio de risco do BTC é positivo e o momentum continua; fora dele, ficar fora evita a maior parte das quedas.",
+      "validation_reason": "Gate 2 (Teste de permutação in-sample): p = 0.1019 >= 0.01 (N = 1000)"
+    },
+    {
+      "key": "H05",
+      "hypothesis_id": 17,
+      "category": "funding rate",
+      "strategy": "funding_rate",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 0,
+      "selected_params": "{\"lookback\": 6, \"lower\": -0.0001, \"upper\": 0.0005}",
+      "grid_size": 24,
+      "is_sharpe": 0.3878222405079326,
+      "is_profit_factor": 0.9820629909800759,
+      "is_trades": 122,
+      "is_total_return": -0.12319443649922401,
+      "is_max_drawdown": 0.9481884761364103,
+      "gate2_p": null,
+      "gate2_p_holm_family": 1.0,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 0.37023456249868814,
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.388 < 0.75; profit factor IS 0.9820629909800759 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2857142857142857 < 0.6",
+      "result_hash": "3141fc1d9e015565f05854f2f7da3cc5c7f7b885d8dcca12fc246579ab7118e0",
+      "registration_hash": "000cb9f5b5ec73f03fbd1fb15fe4364ea4bd4e8930a1361f03bb89057238e915",
+      "backtest_ids": "{\"in_sample\": 89, \"in_sample_custos_2x\": 90}",
+      "rank": 4,
+      "rationale": "Mesma tese da H04 num ativo com base de varejo maior e alavancagem mais extrema, onde a lotação de posições deveria ser mais forte.",
+      "validation_reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.388 < 0.75; profit factor IS 0.9820629909800759 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2857142857142857 < 0.6"
+    },
+    {
+      "key": "H03",
+      "hypothesis_id": 15,
+      "category": "volatilidade (expansão)",
+      "strategy": "donchian_breakout",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 0,
+      "selected_params": "{\"entry\": 168, \"exit\": 24}",
+      "grid_size": 14,
+      "is_sharpe": 0.29800319997878144,
+      "is_profit_factor": 1.0062415782688934,
+      "is_trades": 205,
+      "is_total_return": 0.0527701664988105,
+      "is_max_drawdown": 0.7447873958157212,
+      "gate2_p": null,
+      "gate2_p_holm_family": 1.0,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 0.32527655616752427,
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.298 < 0.75; profit factor IS 1.0062415782688934 < 1.1",
+      "result_hash": "701ada5180baabc7cfe137eb74ccba8347c328805511dfe2901265b880ab9602",
+      "registration_hash": "f74a3fa3226329f58dd29341058bb393ad78e13e44fe7ac9a1b1583ae0a95a04",
+      "backtest_ids": "{\"in_sample\": 85, \"in_sample_custos_2x\": 86}",
+      "rank": 5,
+      "rationale": "Depois de compressão de volatilidade, o rompimento da faixa de vários dias aciona ordens de stop e reposicionamento, e a expansão de volatilidade tende a continuar na direção do rompimento.",
+      "validation_reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.298 < 0.75; profit factor IS 1.0062415782688934 < 1.1"
+    },
+    {
+      "key": "H06",
+      "hypothesis_id": 18,
+      "category": "volume",
+      "strategy": "volume_breakout",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 0,
+      "selected_params": "{\"hold\": 24, \"lookback\": 96, \"volume_mult\": 3.0}",
+      "grid_size": 27,
+      "is_sharpe": 0.07187365732516839,
+      "is_profit_factor": 0.9583639273452255,
+      "is_trades": 254,
+      "is_total_return": -0.1624767764099765,
+      "is_max_drawdown": 0.5978038480267694,
+      "gate2_p": null,
+      "gate2_p_holm_family": 1.0,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 0.012465456130097486,
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.072 < 0.75; profit factor IS 0.9583639273452255 < 1.1",
+      "result_hash": "c12b294e56b803ffdea41ee56e668be6051ba8e3c73ef388d02006a0e386c15b",
+      "registration_hash": "4388e245fb88a767213ba3a117ac230f3ccfcb671764350ea06f9016f142c91c",
+      "backtest_ids": "{\"in_sample\": 91, \"in_sample_custos_2x\": 92}",
+      "rank": 6,
+      "rationale": "Rompimentos de faixa com volume muito acima do normal indicam chegada de informação ou de fluxo grande que continua nas horas seguintes.",
+      "validation_reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.072 < 0.75; profit factor IS 0.9583639273452255 < 1.1"
+    },
+    {
+      "key": "H08",
+      "hypothesis_id": 20,
+      "category": "momentum (aceleração)",
+      "strategy": "macd_momentum",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_short",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 0,
+      "selected_params": "{\"fast\": 16, \"signal\": 9, \"slow\": 50}",
+      "grid_size": 36,
+      "is_sharpe": -0.014539189786486486,
+      "is_profit_factor": 0.8590124253591216,
+      "is_trades": 2118,
+      "is_total_return": -0.9612592554441439,
+      "is_max_drawdown": 0.9690972995937766,
+      "gate2_p": null,
+      "gate2_p_holm_family": 1.0,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 0.1559680808193839,
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.015 < 0.75; profit factor IS 0.8590124253591216 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2727272727272727 < 0.6",
+      "result_hash": "384ea236d066493eefca4d5b99a394095c24642414d97def7dd248841fc97ac6",
+      "registration_hash": "d9e8b133e1eccaba103c0cf4ad6e49ace6abaa5ba6a8cc9f94bcbd77539040bc",
+      "backtest_ids": "{\"in_sample\": 95, \"in_sample_custos_2x\": 96}",
+      "rank": 7,
+      "rationale": "Aceleração do momentum de curto prazo antecede continuação porque participantes ancorados ajustam expectativas devagar.",
+      "validation_reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.015 < 0.75; profit factor IS 0.8590124253591216 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2727272727272727 < 0.6"
+    },
+    {
+      "key": "H04",
+      "hypothesis_id": 16,
+      "category": "funding rate",
+      "strategy": "funding_rate",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 0,
+      "selected_params": "{\"lookback\": 8, \"lower\": -0.0001, \"upper\": 0.0005}",
+      "grid_size": 24,
+      "is_sharpe": -0.016686464920926618,
+      "is_profit_factor": 0.8094897808951339,
+      "is_trades": 196,
+      "is_total_return": -0.3721974967858085,
+      "is_max_drawdown": 0.7095020724386014,
+      "gate2_p": null,
+      "gate2_p_holm_family": 1.0,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 0.08748849302040856,
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.017 < 0.75; profit factor IS 0.8094897808951339 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5",
+      "result_hash": "ee8b39b08e67b48fdd4a50f6bb74303b17a91aef575e167c28a55e108ba595f2",
+      "registration_hash": "4073b29832eda1e10f979f4372a3f24d826baac4aedb18dd04e5965827c769bf",
+      "backtest_ids": "{\"in_sample\": 87, \"in_sample_custos_2x\": 88}",
+      "rank": 8,
+      "rationale": "Funding alto revela demanda alavancada lotada de um lado; esse posicionamento tende a se desfazer e o lado contrário ainda recebe o funding.",
+      "validation_reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.017 < 0.75; profit factor IS 0.8094897808951339 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5"
+    },
+    {
+      "key": "H07",
+      "hypothesis_id": 19,
+      "category": "liquidez (fluxo forçado)",
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 0,
+      "selected_params": "{\"num_std\": 3.5, \"period\": 96}",
+      "grid_size": 9,
+      "is_sharpe": -0.19984214317781288,
+      "is_profit_factor": 0.894555520477765,
+      "is_trades": 419,
+      "is_total_return": -0.8584207730472804,
+      "is_max_drawdown": 0.9585999672972843,
+      "gate2_p": null,
+      "gate2_p_holm_family": 1.0,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 0.028559486709766206,
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.200 < 0.75; profit factor IS 0.894555520477765 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.4 < 0.6",
+      "result_hash": "368afd34f3d255e59ad5e103c292a05a69fcbd3607fc0a29ffaf0d947efd484c",
+      "registration_hash": "99bde2796549a2b1ee4a2dfa91eed49cee5c7d1686a2ca9ff998d147ed230a98",
+      "backtest_ids": "{\"in_sample\": 93, \"in_sample_custos_2x\": 94}",
+      "rank": 9,
+      "rationale": "Desvios extremos de 2,5 a 3,5 desvios-padrão em 15 minutos refletem falta momentânea de liquidez (liquidações, livro raso); fornecer liquidez nesses momentos é remunerado pela volta parcial à média.",
+      "validation_reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.200 < 0.75; profit factor IS 0.894555520477765 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.4 < 0.6"
+    },
+    {
+      "key": "H02",
+      "hypothesis_id": 14,
+      "category": "reversão à média",
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short",
+      "status": "REPROVADO",
+      "furthest_gate_passed": 0,
+      "selected_params": "{\"exit\": 50.0, \"lower\": 15.0, \"period\": 21, \"upper\": 85.0}",
+      "grid_size": 27,
+      "is_sharpe": -0.3884581734560539,
+      "is_profit_factor": 0.4721697422982304,
+      "is_trades": 46,
+      "is_total_return": -0.3628252510306629,
+      "is_max_drawdown": 0.4694037705624817,
+      "gate2_p": null,
+      "gate2_p_holm_family": 1.0,
+      "oos_sharpe": null,
+      "oos_profit_factor": null,
+      "oos_trades": null,
+      "dsr": 2.730455411886726e-05,
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.388 < 0.75; profit factor IS 0.4721697422982304 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+      "result_hash": "aa1b8d32f7c520ef668d964d8e91de4a5cd2dfb4044eec015a0993599441a662",
+      "registration_hash": "39a75afd6310f8fd9c3084b86aa8082c3c457cdcf27d26ba8aa1b108f7225a85",
+      "backtest_ids": "{\"in_sample\": 83, \"in_sample_custos_2x\": 84}",
+      "rank": 10,
+      "rationale": "No intradiário, pressão de fluxo de curta duração (liquidações, ordens a mercado grandes) desloca o preço além do valor de equilíbrio, e quem fornece liquidez é pago por isso com reversão parcial.",
+      "validation_reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.388 < 0.75; profit factor IS 0.4721697422982304 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6"
+    }
+  ],
+  "correlations": [
+    {
+      "a": "H01",
+      "b": "H02",
+      "corr": -0.2503711988803664,
+      "days": 1431
+    },
+    {
+      "a": "H01",
+      "b": "H03",
+      "corr": 0.7135555773842263,
+      "days": 1438
+    },
+    {
+      "a": "H01",
+      "b": "H04",
+      "corr": -0.4839184537999302,
+      "days": 1437
+    },
+    {
+      "a": "H01",
+      "b": "H05",
+      "corr": -0.14084361011673555,
+      "days": 1225
+    },
+    {
+      "a": "H01",
+      "b": "H06",
+      "corr": 0.3290114195535814,
+      "days": 1435
+    },
+    {
+      "a": "H01",
+      "b": "H07",
+      "corr": -0.1555222380899613,
+      "days": 1231
+    },
+    {
+      "a": "H01",
+      "b": "H08",
+      "corr": 0.01233068556905429,
+      "days": 1231
+    },
+    {
+      "a": "H01",
+      "b": "H09",
+      "corr": 0.3900987051984418,
+      "days": 1450
+    },
+    {
+      "a": "H01",
+      "b": "H10",
+      "corr": 0.2684704463748353,
+      "days": 1200
+    },
+    {
+      "a": "H02",
+      "b": "H03",
+      "corr": -0.32601546307329105,
+      "days": 1454
+    },
+    {
+      "a": "H02",
+      "b": "H04",
+      "corr": 0.032920905734603,
+      "days": 1454
+    },
+    {
+      "a": "H02",
+      "b": "H05",
+      "corr": 0.01300000028471779,
+      "days": 1196
+    },
+    {
+      "a": "H02",
+      "b": "H06",
+      "corr": -0.3363476016526553,
+      "days": 1457
+    },
+    {
+      "a": "H02",
+      "b": "H07",
+      "corr": 0.05201178008569902,
+      "days": 1202
+    },
+    {
+      "a": "H02",
+      "b": "H08",
+      "corr": -0.04411729388788723,
+      "days": 1202
+    },
+    {
+      "a": "H02",
+      "b": "H09",
+      "corr": -0.13684333226474274,
+      "days": 1421
+    },
+    {
+      "a": "H02",
+      "b": "H10",
+      "corr": -0.04132801853506961,
+      "days": 1171
+    },
+    {
+      "a": "H03",
+      "b": "H04",
+      "corr": -0.3968112493901603,
+      "days": 1460
+    },
+    {
+      "a": "H03",
+      "b": "H05",
+      "corr": -0.21743999237136555,
+      "days": 1203
+    },
+    {
+      "a": "H03",
+      "b": "H06",
+      "corr": 0.42189083348565676,
+      "days": 1458
+    },
+    {
+      "a": "H03",
+      "b": "H07",
+      "corr": -0.2167032612092285,
+      "days": 1209
+    },
+    {
+      "a": "H03",
+      "b": "H08",
+      "corr": 0.002784767565974719,
+      "days": 1209
+    },
+    {
+      "a": "H03",
+      "b": "H09",
+      "corr": 0.22636827619330827,
+      "days": 1428
+    },
+    {
+      "a": "H03",
+      "b": "H10",
+      "corr": 0.2293300798212943,
+      "days": 1178
+    },
+    {
+      "a": "H04",
+      "b": "H05",
+      "corr": 0.19410582365381554,
+      "days": 1202
+    },
+    {
+      "a": "H04",
+      "b": "H06",
+      "corr": -0.16211944189764682,
+      "days": 1458
+    },
+    {
+      "a": "H04",
+      "b": "H07",
+      "corr": 0.18118533390022054,
+      "days": 1208
+    },
+    {
+      "a": "H04",
+      "b": "H08",
+      "corr": 0.05622287979497344,
+      "days": 1208
+    },
+    {
+      "a": "H04",
+      "b": "H09",
+      "corr": -0.2377647962828462,
+      "days": 1427
+    },
+    {
+      "a": "H04",
+      "b": "H10",
+      "corr": -0.12008950741999996,
+      "days": 1177
+    },
+    {
+      "a": "H05",
+      "b": "H06",
+      "corr": -0.19379760581791725,
+      "days": 1200
+    },
+    {
+      "a": "H05",
+      "b": "H07",
+      "corr": 0.1968853910358497,
+      "days": 1455
+    },
+    {
+      "a": "H05",
+      "b": "H08",
+      "corr": 0.054896507227840084,
+      "days": 1455
+    },
+    {
+      "a": "H05",
+      "b": "H09",
+      "corr": -0.014271501330313211,
+      "days": 1235
+    },
+    {
+      "a": "H05",
+      "b": "H10",
+      "corr": -0.19746069402390706,
+      "days": 1436
+    },
+    {
+      "a": "H06",
+      "b": "H07",
+      "corr": -0.19994098781261252,
+      "days": 1206
+    },
+    {
+      "a": "H06",
+      "b": "H08",
+      "corr": 0.027167196787140194,
+      "days": 1206
+    },
+    {
+      "a": "H06",
+      "b": "H09",
+      "corr": 0.2876969424146083,
+      "days": 1425
+    },
+    {
+      "a": "H06",
+      "b": "H10",
+      "corr": 0.1851873300396207,
+      "days": 1175
+    },
+    {
+      "a": "H07",
+      "b": "H08",
+      "corr": -0.3041275440627068,
+      "days": 1461
+    },
+    {
+      "a": "H07",
+      "b": "H09",
+      "corr": -0.08268046735173305,
+      "days": 1241
+    },
+    {
+      "a": "H07",
+      "b": "H10",
+      "corr": -0.32819738450003855,
+      "days": 1430
+    },
+    {
+      "a": "H08",
+      "b": "H09",
+      "corr": 0.043742923239735915,
+      "days": 1241
+    },
+    {
+      "a": "H08",
+      "b": "H10",
+      "corr": 0.02592967996977728,
+      "days": 1430
+    },
+    {
+      "a": "H09",
+      "b": "H10",
+      "corr": 0.14421676978017908,
+      "days": 1210
+    }
+  ],
+  "disclaimer": "Significância estatística não é garantia de rentabilidade. APROVADO_EXPLORATORIO não é APROVADO; nenhuma aprovação aqui autoriza operação real."
+}

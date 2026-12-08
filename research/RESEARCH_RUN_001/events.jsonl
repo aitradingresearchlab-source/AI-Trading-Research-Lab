@@ -1,0 +1,51 @@
+{"at": "2026-12-05T19:43:03Z", "event": "preregistered", "sha256": "5185b7079633133173f08b3e1a16d5e8d663d84faafb83cd2a3655b11b842c33", "audit_hash": "ff850cfb738b0ad9d40ba2a524b0e6ddae40cc9b4d3cca670fce110b7672318d"}
+{"at": "2026-12-05T19:43:04Z", "event": "registered", "key": "H01", "hypothesis_id": 13, "series": "binance/perp/ETHUSDT/1h", "strategy": "trend_following"}
+{"at": "2026-12-05T19:43:04Z", "event": "registered", "key": "H02", "hypothesis_id": 14, "series": "binance/perp/BTCUSDT/15m", "strategy": "rsi_mean_reversion"}
+{"at": "2026-12-05T19:43:04Z", "event": "registered", "key": "H03", "hypothesis_id": 15, "series": "binance/perp/ETHUSDT/1h", "strategy": "donchian_breakout"}
+{"at": "2026-12-05T19:43:04Z", "event": "registered", "key": "H04", "hypothesis_id": 16, "series": "binance/perp/ETHUSDT/1h", "strategy": "funding_rate"}
+{"at": "2026-12-05T19:43:04Z", "event": "registered", "key": "H05", "hypothesis_id": 17, "series": "binance/perp/SOLUSDT/4h", "strategy": "funding_rate"}
+{"at": "2026-12-05T19:43:05Z", "event": "registered", "key": "H06", "hypothesis_id": 18, "series": "binance/perp/BTCUSDT/1h", "strategy": "volume_breakout"}
+{"at": "2026-12-05T19:43:05Z", "event": "registered", "key": "H07", "hypothesis_id": 19, "series": "binance/perp/SOLUSDT/15m", "strategy": "bollinger_bands"}
+{"at": "2026-12-05T19:43:05Z", "event": "registered", "key": "H08", "hypothesis_id": 20, "series": "binance/perp/SOLUSDT/1h", "strategy": "macd_momentum"}
+{"at": "2026-12-05T19:43:05Z", "event": "registered", "key": "H09", "hypothesis_id": 21, "series": "binance/perp/BTCUSDT/1h", "strategy": "trend_following"}
+{"at": "2026-12-05T19:43:05Z", "event": "registered", "key": "H10", "hypothesis_id": 22, "series": "binance/perp/SOLUSDT/4h", "strategy": "ema_crossover"}
+{"at": "2026-12-05T19:43:12Z", "event": "validation_started", "key": "H01", "hypothesis_id": 13}
+{"at": "2026-12-05T19:43:45Z", "event": "validation_finished", "key": "H01", "hypothesis_id": 13, "status": "REPROVADO", "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0250 >= 0.01 (N = 1000)", "wall_s": 33.71}
+{"at": "2026-12-05T19:43:45Z", "event": "validation_started", "key": "H02", "hypothesis_id": 14}
+{"at": "2026-12-05T19:44:13Z", "event": "validation_finished", "key": "H02", "hypothesis_id": 14, "status": "REPROVADO", "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.388 < 0.75; profit factor IS 0.4721697422982304 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6", "wall_s": 27.68}
+{"at": "2026-12-05T19:44:13Z", "event": "validation_started", "key": "H03", "hypothesis_id": 15}
+{"at": "2026-12-05T19:44:17Z", "event": "validation_finished", "key": "H03", "hypothesis_id": 15, "status": "REPROVADO", "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.298 < 0.75; profit factor IS 1.0062415782688934 < 1.1", "wall_s": 4.22}
+{"at": "2026-12-05T19:44:17Z", "event": "validation_started", "key": "H04", "hypothesis_id": 16}
+{"at": "2026-12-05T19:44:22Z", "event": "validation_finished", "key": "H04", "hypothesis_id": 16, "status": "REPROVADO", "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.017 < 0.75; profit factor IS 0.8094897808951339 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5", "wall_s": 4.89}
+{"at": "2026-12-05T19:44:22Z", "event": "validation_started", "key": "H05", "hypothesis_id": 17}
+{"at": "2026-12-05T19:44:23Z", "event": "validation_finished", "key": "H05", "hypothesis_id": 17, "status": "REPROVADO", "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.388 < 0.75; profit factor IS 0.9820629909800759 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2857142857142857 < 0.6", "wall_s": 1.24}
+{"at": "2026-12-05T19:44:23Z", "event": "validation_started", "key": "H06", "hypothesis_id": 18}
+{"at": "2026-12-05T19:44:29Z", "event": "validation_finished", "key": "H06", "hypothesis_id": 18, "status": "REPROVADO", "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.072 < 0.75; profit factor IS 0.9583639273452255 < 1.1", "wall_s": 5.1}
+{"at": "2026-12-05T19:44:29Z", "event": "validation_started", "key": "H07", "hypothesis_id": 19}
+{"at": "2026-12-05T19:44:44Z", "event": "validation_finished", "key": "H07", "hypothesis_id": 19, "status": "REPROVADO", "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.200 < 0.75; profit factor IS 0.894555520477765 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.4 < 0.6", "wall_s": 15.84}
+{"at": "2026-12-05T19:44:44Z", "event": "validation_started", "key": "H08", "hypothesis_id": 20}
+{"at": "2026-12-05T19:44:50Z", "event": "validation_finished", "key": "H08", "hypothesis_id": 20, "status": "REPROVADO", "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.015 < 0.75; profit factor IS 0.8590124253591216 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2727272727272727 < 0.6", "wall_s": 5.74}
+{"at": "2026-12-05T19:44:50Z", "event": "validation_started", "key": "H09", "hypothesis_id": 21}
+{"at": "2026-12-05T19:45:18Z", "event": "validation_finished", "key": "H09", "hypothesis_id": 21, "status": "REPROVADO", "reason": "Gate 2 (Teste de permutação in-sample): p = 0.1019 >= 0.01 (N = 1000)", "wall_s": 28.3}
+{"at": "2026-12-05T19:45:18Z", "event": "validation_started", "key": "H10", "hypothesis_id": 22}
+{"at": "2026-12-05T19:45:39Z", "event": "validation_finished", "key": "H10", "hypothesis_id": 22, "status": "REPROVADO", "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0380 >= 0.01 (N = 1000)", "wall_s": 20.36}
+{"at": "2026-12-05T19:45:46Z", "event": "backtest_saved", "key": "H01", "window": "in_sample", "backtest_id": 81}
+{"at": "2026-12-05T19:45:46Z", "event": "backtest_saved", "key": "H01", "window": "in_sample_custos_2x", "backtest_id": 82}
+{"at": "2026-12-05T19:45:47Z", "event": "backtest_saved", "key": "H02", "window": "in_sample", "backtest_id": 83}
+{"at": "2026-12-05T19:45:48Z", "event": "backtest_saved", "key": "H02", "window": "in_sample_custos_2x", "backtest_id": 84}
+{"at": "2026-12-05T19:45:48Z", "event": "backtest_saved", "key": "H03", "window": "in_sample", "backtest_id": 85}
+{"at": "2026-12-05T19:45:48Z", "event": "backtest_saved", "key": "H03", "window": "in_sample_custos_2x", "backtest_id": 86}
+{"at": "2026-12-05T19:45:48Z", "event": "backtest_saved", "key": "H04", "window": "in_sample", "backtest_id": 87}
+{"at": "2026-12-05T19:45:49Z", "event": "backtest_saved", "key": "H04", "window": "in_sample_custos_2x", "backtest_id": 88}
+{"at": "2026-12-05T19:45:49Z", "event": "backtest_saved", "key": "H05", "window": "in_sample", "backtest_id": 89}
+{"at": "2026-12-05T19:45:49Z", "event": "backtest_saved", "key": "H05", "window": "in_sample_custos_2x", "backtest_id": 90}
+{"at": "2026-12-05T19:45:49Z", "event": "backtest_saved", "key": "H06", "window": "in_sample", "backtest_id": 91}
+{"at": "2026-12-05T19:45:49Z", "event": "backtest_saved", "key": "H06", "window": "in_sample_custos_2x", "backtest_id": 92}
+{"at": "2026-12-05T19:45:50Z", "event": "backtest_saved", "key": "H07", "window": "in_sample", "backtest_id": 93}
+{"at": "2026-12-05T19:45:51Z", "event": "backtest_saved", "key": "H07", "window": "in_sample_custos_2x", "backtest_id": 94}
+{"at": "2026-12-05T19:45:51Z", "event": "backtest_saved", "key": "H08", "window": "in_sample", "backtest_id": 95}
+{"at": "2026-12-05T19:45:51Z", "event": "backtest_saved", "key": "H08", "window": "in_sample_custos_2x", "backtest_id": 96}
+{"at": "2026-12-05T19:45:51Z", "event": "backtest_saved", "key": "H09", "window": "in_sample", "backtest_id": 97}
+{"at": "2026-12-05T19:45:51Z", "event": "backtest_saved", "key": "H09", "window": "in_sample_custos_2x", "backtest_id": 98}
+{"at": "2026-12-05T19:45:52Z", "event": "backtest_saved", "key": "H10", "window": "in_sample", "backtest_id": 99}
+{"at": "2026-12-05T19:45:52Z", "event": "backtest_saved", "key": "H10", "window": "in_sample_custos_2x", "backtest_id": 100}

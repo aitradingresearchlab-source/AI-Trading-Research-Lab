@@ -1,0 +1,243 @@
+{
+  "run": "RESEARCH_RUN_001",
+  "prereg_sha256": "5185b7079633133173f08b3e1a16d5e8d663d84faafb83cd2a3655b11b842c33",
+  "started_at": "2026-12-05T19:43:03Z",
+  "started_epoch": 1796499783.7642674,
+  "deadline_epoch": 1796528288,
+  "hypotheses": {
+    "H01": {
+      "hypothesis_id": 13,
+      "registered_at": "2026-12-05T19:43:04Z",
+      "status": "REPROVADO",
+      "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0250 >= 0.01 (N = 1000)",
+      "validation_wall_s": 33.7073175907135,
+      "validation_cpu_s": 114.344815,
+      "validated_at": "2026-12-05T19:43:45Z",
+      "analysis": {
+        "selected_params": {
+          "lookback": 168,
+          "threshold": 0.02,
+          "trend": 720
+        },
+        "furthest_gate": 2,
+        "backtests": {
+          "in_sample": 81,
+          "in_sample_custos_2x": 82
+        }
+      }
+    },
+    "H02": {
+      "hypothesis_id": 14,
+      "registered_at": "2026-12-05T19:43:04Z",
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.388 < 0.75; profit factor IS 0.4721697422982304 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+      "validation_wall_s": 27.680912256240845,
+      "validation_cpu_s": 27.710548000000003,
+      "validated_at": "2026-12-05T19:44:13Z",
+      "analysis": {
+        "selected_params": {
+          "exit": 50.0,
+          "lower": 15.0,
+          "period": 21,
+          "upper": 85.0
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 83,
+          "in_sample_custos_2x": 84
+        }
+      }
+    },
+    "H03": {
+      "hypothesis_id": 15,
+      "registered_at": "2026-12-05T19:43:04Z",
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.298 < 0.75; profit factor IS 1.0062415782688934 < 1.1",
+      "validation_wall_s": 4.220070838928223,
+      "validation_cpu_s": 4.231540999999993,
+      "validated_at": "2026-12-05T19:44:17Z",
+      "analysis": {
+        "selected_params": {
+          "entry": 168,
+          "exit": 24
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 85,
+          "in_sample_custos_2x": 86
+        }
+      }
+    },
+    "H04": {
+      "hypothesis_id": 16,
+      "registered_at": "2026-12-05T19:43:04Z",
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.017 < 0.75; profit factor IS 0.8094897808951339 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5",
+      "validation_wall_s": 4.89479660987854,
+      "validation_cpu_s": 4.920884999999998,
+      "validated_at": "2026-12-05T19:44:22Z",
+      "analysis": {
+        "selected_params": {
+          "lookback": 8,
+          "lower": -0.0001,
+          "upper": 0.0005
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 87,
+          "in_sample_custos_2x": 88
+        }
+      }
+    },
+    "H05": {
+      "hypothesis_id": 17,
+      "registered_at": "2026-12-05T19:43:04Z",
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.388 < 0.75; profit factor IS 0.9820629909800759 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2857142857142857 < 0.6",
+      "validation_wall_s": 1.2428534030914307,
+      "validation_cpu_s": 1.2610310000000027,
+      "validated_at": "2026-12-05T19:44:23Z",
+      "analysis": {
+        "selected_params": {
+          "lookback": 6,
+          "lower": -0.0001,
+          "upper": 0.0005
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 89,
+          "in_sample_custos_2x": 90
+        }
+      }
+    },
+    "H06": {
+      "hypothesis_id": 18,
+      "registered_at": "2026-12-05T19:43:05Z",
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.072 < 0.75; profit factor IS 0.9583639273452255 < 1.1",
+      "validation_wall_s": 5.1026291847229,
+      "validation_cpu_s": 5.1273499999999785,
+      "validated_at": "2026-12-05T19:44:29Z",
+      "analysis": {
+        "selected_params": {
+          "hold": 24,
+          "lookback": 96,
+          "volume_mult": 3.0
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 91,
+          "in_sample_custos_2x": 92
+        }
+      }
+    },
+    "H07": {
+      "hypothesis_id": 19,
+      "registered_at": "2026-12-05T19:43:05Z",
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.200 < 0.75; profit factor IS 0.894555520477765 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.4 < 0.6",
+      "validation_wall_s": 15.84476351737976,
+      "validation_cpu_s": 15.908692000000002,
+      "validated_at": "2026-12-05T19:44:44Z",
+      "analysis": {
+        "selected_params": {
+          "num_std": 3.5,
+          "period": 96
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 93,
+          "in_sample_custos_2x": 94
+        }
+      }
+    },
+    "H08": {
+      "hypothesis_id": 20,
+      "registered_at": "2026-12-05T19:43:05Z",
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.015 < 0.75; profit factor IS 0.8590124253591216 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2727272727272727 < 0.6",
+      "validation_wall_s": 5.742006778717041,
+      "validation_cpu_s": 5.766172000000012,
+      "validated_at": "2026-12-05T19:44:50Z",
+      "analysis": {
+        "selected_params": {
+          "fast": 16,
+          "signal": 9,
+          "slow": 50
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 95,
+          "in_sample_custos_2x": 96
+        }
+      }
+    },
+    "H09": {
+      "hypothesis_id": 21,
+      "registered_at": "2026-12-05T19:43:05Z",
+      "status": "REPROVADO",
+      "reason": "Gate 2 (Teste de permutação in-sample): p = 0.1019 >= 0.01 (N = 1000)",
+      "validation_wall_s": 28.29675579071045,
+      "validation_cpu_s": 95.90940399999997,
+      "validated_at": "2026-12-05T19:45:18Z",
+      "analysis": {
+        "selected_params": {
+          "lookback": 168,
+          "threshold": 0.0,
+          "trend": 960
+        },
+        "furthest_gate": 2,
+        "backtests": {
+          "in_sample": 97,
+          "in_sample_custos_2x": 98
+        }
+      }
+    },
+    "H10": {
+      "hypothesis_id": 22,
+      "registered_at": "2026-12-05T19:43:05Z",
+      "status": "REPROVADO",
+      "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0380 >= 0.01 (N = 1000)",
+      "validation_wall_s": 20.36219549179077,
+      "validation_cpu_s": 74.63442100000003,
+      "validated_at": "2026-12-05T19:45:39Z",
+      "analysis": {
+        "selected_params": {
+          "fast": 5,
+          "slow": 50
+        },
+        "furthest_gate": 2,
+        "backtests": {
+          "in_sample": 99,
+          "in_sample_custos_2x": 100
+        }
+      }
+    }
+  },
+  "steps": {
+    "register": {
+      "wall_s": 1.148820161819458,
+      "cpu_s": 1.6077929999999998,
+      "finished_at": "2026-12-05T19:43:05Z"
+    },
+    "validate": {
+      "wall_s": 147.09430146217346,
+      "cpu_s": 349.814859,
+      "max_rss_mb": 1650.04296875,
+      "sessions": 1,
+      "finished_at": "2026-12-05T19:45:39Z"
+    },
+    "analyze": {
+      "wall_s": 6.174198865890503,
+      "cpu_s": 6.914719,
+      "finished_at": "2026-12-05T19:45:52Z"
+    }
+  },
+  "prereg_audit_hash": "ff850cfb738b0ad9d40ba2a524b0e6ddae40cc9b4d3cca670fce110b7672318d",
+  "run_started_epoch": 1796499488,
+  "preflight": {
+    "pytest": "331 passed, 2 deselected, 4 warnings in 134.50s",
+    "pytest_wall_s": 136
+  },
+  "report_generated_at": "2026-12-05T19:50:19Z"
+}

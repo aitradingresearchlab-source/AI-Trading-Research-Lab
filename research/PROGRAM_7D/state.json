@@ -1,0 +1,576 @@
+{
+  "program": "PROGRAM_7D",
+  "created_at": "2026-12-05T20:25:18Z",
+  "start_date": "2026-12-05",
+  "manifest_sha256": "47a82d0d73ea9c4db46daee24e4c8391519e91161d7f4e9841374f0ab0501f07",
+  "protocol_sha256": "77945412db0a47cfa7436032467ce5a97bf442bcf9be24bb8855d85601ff2f38",
+  "catalog_sha256": "27a17686249558e5d36c56c105875ab04f5ff37bdb2c72f7ac432d36618ffcb0",
+  "init_audit_hash": "97e357a7d42d26bec4c8a1ff6b0a93b2be649376c035b3910fc2dfaa51cc7967",
+  "holdout_evaluations_at_start": 0,
+  "days": {
+    "1": {
+      "status": "done",
+      "attempts": 1,
+      "steps": {
+        "guards": {
+          "status": "done",
+          "at": "2026-12-06T00:07:18Z",
+          "wall_s": 0.5,
+          "cpu_s": 0.01,
+          "protocol_sha256": "77945412db0a47cfa7436032467ce5a97bf442bcf9be24bb8855d85601ff2f38",
+          "holdout_evaluations": 0,
+          "ai_budget": {
+            "enabled": false,
+            "max_tokens_per_day": 0,
+            "max_cost_usd_per_day": 0.0,
+            "max_cost_usd_total": 0.0,
+            "spent_cost_usd": 0.0,
+            "spent_tokens": 0
+          }
+        },
+        "data": {
+          "status": "done",
+          "at": "2026-12-06T00:07:36Z",
+          "wall_s": 17.42,
+          "cpu_s": 3.27,
+          "returncode": 0,
+          "log": "/home/user/ai-trading-research-lab/research/PROGRAM_7D/logs/day1/data_update.log"
+        },
+        "memory": {
+          "status": "done",
+          "at": "2026-12-06T00:07:36Z",
+          "wall_s": 0.25,
+          "cpu_s": 0.01,
+          "memory_sha256": "ebb88dac9bae5fe75cef9b596f6314cf8b6b15f69ccbdab13b4bad3642e7bc45",
+          "n_hypotheses": 22
+        },
+        "plan": {
+          "status": "done",
+          "at": "2026-12-06T00:07:49Z",
+          "wall_s": 12.57,
+          "cpu_s": 2.23,
+          "prereg_sha256": "79ca5467851e93f4836f45d42f26e3db60553fedd9953067f3a68c446ff833fd",
+          "n_hypotheses": 6,
+          "n_candidates": 20,
+          "n_dropped": 7,
+          "daily_cap": 6
+        },
+        "register": {
+          "status": "done",
+          "at": "2026-12-06T00:07:49Z",
+          "wall_s": 0.67,
+          "cpu_s": 0.96,
+          "registered": 6
+        },
+        "validate": {
+          "status": "done",
+          "at": "2026-12-06T00:09:22Z",
+          "wall_s": 92.86,
+          "cpu_s": 114.9,
+          "validated": 6,
+          "gave_up": [],
+          "budget_exhausted": null
+        },
+        "analyze": {
+          "status": "done",
+          "at": "2026-12-06T00:09:27Z",
+          "wall_s": 5.27,
+          "cpu_s": 5.6,
+          "analyzed": 6
+        },
+        "knowledge": {
+          "status": "done",
+          "at": "2026-12-06T00:09:27Z",
+          "wall_s": 0.01,
+          "cpu_s": 0.01,
+          "added": [
+            "d1_holm_floor",
+            "d1_summary",
+            "d1_is_sharpe",
+            "d1_gate2",
+            "d1_costs",
+            "d1_vs_buy_hold",
+            "d1_by_timeframe",
+            "d1_by_strategy",
+            "d1_vs_memory"
+          ]
+        },
+        "ai": {
+          "status": "done",
+          "at": "2026-12-06T00:09:27Z",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "skipped": "orçamento de IA = 0 (ai_enabled = false); nenhuma chamada paga foi feita"
+        },
+        "report": {
+          "status": "done",
+          "at": "2026-12-06T00:09:27Z",
+          "wall_s": 0.09,
+          "cpu_s": 0.0,
+          "report": "/home/user/ai-trading-research-lab/research/PROGRAM_7D/day1/DAY_1.md"
+        },
+        "final_guard": {
+          "status": "done",
+          "at": "2026-12-06T00:09:27Z",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "holdout_evaluations": 0
+        }
+      },
+      "started_at": "2026-12-06T00:07:18Z",
+      "attempt_started_at": "2026-12-06T00:07:18Z",
+      "wall_s": 129.65,
+      "cpu_s": 127.01,
+      "holdout_evaluations_before": 0,
+      "memory_consulted": {
+        "sha256": "ebb88dac9bae5fe75cef9b596f6314cf8b6b15f69ccbdab13b4bad3642e7bc45",
+        "n_hypotheses": 22,
+        "n_knowledge": 1,
+        "n_errors": 0,
+        "status_counts": {
+          "REPROVADO": 22
+        },
+        "limitations": [
+          "funding_451",
+          "usdt_not_usdc",
+          "single_venue",
+          "exploratory_mode",
+          "no_order_flow_in_panel",
+          "no_orderbook_oi",
+          "sol_history",
+          "ephemeral_cloud",
+          "holm_family_grows"
+        ]
+      },
+      "prereg_sha256": "79ca5467851e93f4836f45d42f26e3db60553fedd9953067f3a68c446ff833fd",
+      "prereg_audit_hash": "d6df5b7236794ee534e5053dc28b3594e680c7e89027e752ef8faefac6cc4f4e",
+      "data_as_of_ms": 1796515200000,
+      "hypotheses": {
+        "D1-01": {
+          "hypothesis_id": 23,
+          "registered_at": "2026-12-06T00:07:49Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 1 (Excelência in-sample): profit factor IS 1.0866394707424034 < 1.1",
+          "validation_wall_s": 20.43,
+          "validated_on_day": 1,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "fast": 16,
+              "slow": 384
+            },
+            "furthest_gate": 1,
+            "backtests": {
+              "in_sample": 101,
+              "in_sample_custos_2x": 102
+            }
+          }
+        },
+        "D1-02": {
+          "hypothesis_id": 24,
+          "registered_at": "2026-12-06T00:07:49Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.050 < 0.75; profit factor IS 0.9670204531947579 < 1.1; platô instável: mediana da vizinhança / escolhido = -5.762854754847081 < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+          "validation_wall_s": 18.48,
+          "validated_on_day": 1,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "lookback": 384,
+              "threshold": 0.01,
+              "trend": 384
+            },
+            "furthest_gate": 1,
+            "backtests": {
+              "in_sample": 103,
+              "in_sample_custos_2x": 104
+            }
+          }
+        },
+        "D1-03": {
+          "hypothesis_id": 25,
+          "registered_at": "2026-12-06T00:07:49Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.604 < 0.75; profit factor IS 0.6111832717492454 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+          "validation_wall_s": 17.67,
+          "validated_on_day": 1,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "fast": 16,
+              "signal": 9,
+              "slow": 34
+            },
+            "furthest_gate": 1,
+            "backtests": {
+              "in_sample": 105,
+              "in_sample_custos_2x": 106
+            }
+          }
+        },
+        "D1-04": {
+          "hypothesis_id": 26,
+          "registered_at": "2026-12-06T00:07:49Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 1 (Excelência in-sample): profit factor IS 1.0561912801177202 < 1.1",
+          "validation_wall_s": 6.04,
+          "validated_on_day": 1,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "fast": 6,
+              "slow": 72
+            },
+            "furthest_gate": 1,
+            "backtests": {
+              "in_sample": 107,
+              "in_sample_custos_2x": 108
+            }
+          }
+        },
+        "D1-05": {
+          "hypothesis_id": 27,
+          "registered_at": "2026-12-06T00:07:49Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0430 >= 0.01 (N = 1000)",
+          "validation_wall_s": 23.94,
+          "validated_on_day": 1,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "lookback": 42,
+              "threshold": 0.03,
+              "trend": 180
+            },
+            "furthest_gate": 2,
+            "backtests": {
+              "in_sample": 109,
+              "in_sample_custos_2x": 110
+            }
+          }
+        },
+        "D1-06": {
+          "hypothesis_id": 28,
+          "registered_at": "2026-12-06T00:07:49Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.026 < 0.75; profit factor IS 0.9557451510593914 < 1.1; platô instável: mediana da vizinhança / escolhido = -10.88593922923267 < 0.5; vizinhos com Sharpe > 0: 0.2857142857142857 < 0.6",
+          "validation_wall_s": 6.29,
+          "validated_on_day": 1,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "fast": 16,
+              "signal": 9,
+              "slow": 34
+            },
+            "furthest_gate": 1,
+            "backtests": {
+              "in_sample": 111,
+              "in_sample_custos_2x": 112
+            }
+          }
+        }
+      },
+      "finished_at": "2026-12-06T00:09:27Z"
+    },
+    "2": {
+      "status": "done",
+      "attempts": 2,
+      "steps": {
+        "guards": {
+          "status": "done",
+          "at": "2026-12-07T00:08:15Z",
+          "wall_s": 0.35,
+          "cpu_s": 0.0,
+          "protocol_sha256": "77945412db0a47cfa7436032467ce5a97bf442bcf9be24bb8855d85601ff2f38",
+          "holdout_evaluations": 0,
+          "ai_budget": {
+            "enabled": false,
+            "max_tokens_per_day": 0,
+            "max_cost_usd_per_day": 0.0,
+            "max_cost_usd_total": 0.0,
+            "spent_cost_usd": 0.0,
+            "spent_tokens": 0
+          }
+        },
+        "data": {
+          "status": "done",
+          "at": "2026-12-07T00:08:32Z",
+          "wall_s": 17.06,
+          "cpu_s": 3.16,
+          "returncode": 0,
+          "log": "/home/user/ai-trading-research-lab/research/PROGRAM_7D/logs/day2/data_update.log"
+        },
+        "memory": {
+          "status": "done",
+          "at": "2026-12-07T00:08:33Z",
+          "wall_s": 0.54,
+          "cpu_s": 0.01,
+          "memory_sha256": "b215680901dd6562c70f3a18c2af68ce81d296171e4ab1bfa281f52142769945",
+          "n_hypotheses": 28
+        },
+        "plan": {
+          "status": "done",
+          "at": "2026-12-07T00:08:44Z",
+          "wall_s": 10.76,
+          "cpu_s": 2.4,
+          "prereg_sha256": "a5371182be00de6a014d7e070c18229bd93487ada0240d967ef4733c7615d150",
+          "n_hypotheses": 6,
+          "n_candidates": 32,
+          "n_dropped": 4,
+          "daily_cap": 6
+        },
+        "register": {
+          "status": "done",
+          "at": "2026-12-07T00:08:44Z",
+          "wall_s": 0.61,
+          "cpu_s": 0.88,
+          "registered": 6
+        },
+        "validate": {
+          "status": "done",
+          "at": "2026-12-08T17:45:25Z",
+          "wall_s": 3634.84,
+          "cpu_s": 0.16,
+          "validated": 3,
+          "gave_up": [],
+          "budget_exhausted": null
+        },
+        "analyze": {
+          "status": "done",
+          "at": "2026-12-08T17:45:39Z",
+          "wall_s": 13.42,
+          "cpu_s": 13.7,
+          "analyzed": 5
+        },
+        "knowledge": {
+          "status": "done",
+          "at": "2026-12-08T17:45:39Z",
+          "wall_s": 0.23,
+          "cpu_s": 0.09,
+          "added": [
+            "d2_holm_floor",
+            "d2_summary",
+            "d2_is_sharpe",
+            "d2_gate2",
+            "d2_costs",
+            "d2_vs_buy_hold",
+            "d2_by_timeframe",
+            "d2_by_direction",
+            "d2_by_strategy",
+            "d2_vs_memory"
+          ]
+        },
+        "ai": {
+          "status": "done",
+          "at": "2026-12-08T17:45:39Z",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "skipped": "orçamento de IA = 0 (ai_enabled = false); nenhuma chamada paga foi feita"
+        },
+        "report": {
+          "status": "done",
+          "at": "2026-12-08T17:45:39Z",
+          "wall_s": 0.05,
+          "cpu_s": 0.02,
+          "report": "C:\\Users\\rajew\\Downloads\\AI_Trading_Research_Lab_v10.0_Windows\\ai-trading-research-lab\\research\\PROGRAM_7D\\day2\\DAY_2.md"
+        },
+        "final_guard": {
+          "status": "done",
+          "at": "2026-12-08T17:45:39Z",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "holdout_evaluations": 0
+        }
+      },
+      "started_at": "2026-12-07T00:08:15Z",
+      "attempt_started_at": "2026-12-08T16:44:51Z",
+      "wall_s": 3971.57,
+      "cpu_s": 568.24,
+      "holdout_evaluations_before": 0,
+      "memory_consulted": {
+        "sha256": "b215680901dd6562c70f3a18c2af68ce81d296171e4ab1bfa281f52142769945",
+        "n_hypotheses": 28,
+        "n_knowledge": 11,
+        "n_errors": 0,
+        "status_counts": {
+          "REPROVADO": 28
+        },
+        "limitations": [
+          "funding_451",
+          "usdt_not_usdc",
+          "single_venue",
+          "exploratory_mode",
+          "no_order_flow_in_panel",
+          "no_orderbook_oi",
+          "sol_history",
+          "ephemeral_cloud",
+          "holm_family_grows",
+          "holm_permutation_floor"
+        ]
+      },
+      "prereg_sha256": "a5371182be00de6a014d7e070c18229bd93487ada0240d967ef4733c7615d150",
+      "prereg_audit_hash": "b4f7e08ee47a87fb3356aa0190b2df58265a5118a96fb71aa49a0e4e7413e6ec",
+      "data_as_of_ms": 1796601600000,
+      "hypotheses": {
+        "D2-01": {
+          "hypothesis_id": 29,
+          "registered_at": "2026-12-07T00:08:44Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0569 >= 0.01 (N = 1000)",
+          "validation_wall_s": 289.03,
+          "validated_on_day": 2,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "exit": 50.0,
+              "lower": 30.0,
+              "period": 21,
+              "upper": 80.0
+            },
+            "furthest_gate": 2,
+            "backtests": {
+              "in_sample": 113,
+              "in_sample_custos_2x": 114
+            }
+          }
+        },
+        "D2-02": {
+          "hypothesis_id": 30,
+          "registered_at": "2026-12-07T00:08:44Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.035 < 0.75; profit factor IS 0.7959426284674367 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+          "validation_wall_s": 4.64,
+          "validated_on_day": 2,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "num_std": 3.0,
+              "period": 96
+            },
+            "furthest_gate": 1,
+            "backtests": {
+              "in_sample": 115,
+              "in_sample_custos_2x": 116
+            }
+          }
+        },
+        "D2-03": {
+          "hypothesis_id": 31,
+          "registered_at": "2026-12-07T00:08:44Z",
+          "attempts": 2,
+          "status": "EM_TESTE",
+          "reason": null,
+          "validation_wall_s": 3600.01,
+          "validated_on_day": 2,
+          "returncode": "timeout"
+        },
+        "D2-04": {
+          "hypothesis_id": 32,
+          "registered_at": "2026-12-07T00:08:44Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.699 < 0.75",
+          "validation_wall_s": 12.41,
+          "validated_on_day": 2,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "num_std": 2.0,
+              "period": 96
+            },
+            "furthest_gate": 1,
+            "backtests": {
+              "in_sample": 117,
+              "in_sample_custos_2x": 118
+            }
+          }
+        },
+        "D2-05": {
+          "hypothesis_id": 33,
+          "registered_at": "2026-12-07T00:08:44Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.366 < 0.75",
+          "validation_wall_s": 16.57,
+          "validated_on_day": 2,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "exit": 50.0,
+              "lower": 20.0,
+              "period": 21,
+              "upper": 80.0
+            },
+            "furthest_gate": 1,
+            "backtests": {
+              "in_sample": 119,
+              "in_sample_custos_2x": 120
+            }
+          }
+        },
+        "D2-06": {
+          "hypothesis_id": 34,
+          "registered_at": "2026-12-07T00:08:44Z",
+          "attempts": 1,
+          "status": "REPROVADO",
+          "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.101 < 0.75; profit factor IS 0.7833773145234654 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+          "validation_wall_s": 5.71,
+          "validated_on_day": 2,
+          "returncode": 0,
+          "analysis": {
+            "selected_params": {
+              "num_std": 2.0,
+              "period": 10
+            },
+            "furthest_gate": 1,
+            "backtests": {
+              "in_sample": 121,
+              "in_sample_custos_2x": 122
+            }
+          }
+        }
+      },
+      "finished_at": "2026-12-08T17:45:39Z"
+    },
+    "3": {
+      "status": "pending",
+      "attempts": 0,
+      "steps": {}
+    },
+    "4": {
+      "status": "pending",
+      "attempts": 0,
+      "steps": {}
+    },
+    "5": {
+      "status": "pending",
+      "attempts": 0,
+      "steps": {}
+    },
+    "6": {
+      "status": "pending",
+      "attempts": 0,
+      "steps": {}
+    },
+    "7": {
+      "status": "pending",
+      "attempts": 0,
+      "steps": {}
+    }
+  },
+  "ai": {
+    "tokens": 0,
+    "cost_usd": 0.0
+  },
+  "last_night_started": "2026-12-06",
+  "carryover": []
+}

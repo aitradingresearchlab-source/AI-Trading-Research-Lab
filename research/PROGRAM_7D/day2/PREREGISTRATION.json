@@ -1,0 +1,495 @@
+{
+  "program": "PROGRAM_7D",
+  "day": 2,
+  "family": "Mean Reversion",
+  "written_at": "2026-12-07T00:08:44Z",
+  "data_as_of": "2026-12-07T00:00:00Z",
+  "protocol_sha256": "77945412db0a47cfa7436032467ce5a97bf442bcf9be24bb8855d85601ff2f38",
+  "memory_sha256": "b215680901dd6562c70f3a18c2af68ce81d296171e4ab1bfa281f52142769945",
+  "memory_consulted": {
+    "sha256": "b215680901dd6562c70f3a18c2af68ce81d296171e4ab1bfa281f52142769945",
+    "n_hypotheses": 28,
+    "n_knowledge": 11,
+    "n_errors": 0,
+    "status_counts": {
+      "REPROVADO": 28
+    },
+    "limitations": [
+      "funding_451",
+      "usdt_not_usdc",
+      "single_venue",
+      "exploratory_mode",
+      "no_order_flow_in_panel",
+      "no_orderbook_oi",
+      "sol_history",
+      "ephemeral_cloud",
+      "holm_family_grows",
+      "holm_permutation_floor"
+    ]
+  },
+  "settings": {
+    "leverage": 1.0,
+    "costs": "fee/slippage do config, funding incluído",
+    "seed": 42
+  },
+  "selection_rule": "candidatos do catálogo pré-registrado, sem os já testados (estratégia, série, direção), sem grades fora dos limites e sem séries com histórico insuficiente; ordem por menor cobertura na memória (célula, ativo, timeframe), rodízio entre itens; limite diário de hipóteses. Nenhum resultado de desempenho é usado.",
+  "hypotheses": [
+    {
+      "key": "D2-01",
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short",
+      "variant": "base",
+      "grid": {
+        "period": [
+          7,
+          14,
+          21
+        ],
+        "lower": [
+          20,
+          25,
+          30
+        ],
+        "upper": [
+          70,
+          75,
+          80
+        ],
+        "exit": [
+          50
+        ]
+      },
+      "grid_size": 27,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.2105293178188454,
+        "warmup_bars": 22,
+        "is_start_ms": 1600086600000,
+        "is_end_ms": 1726317000000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        6,
+        5,
+        2,
+        0
+      ],
+      "family": "Mean Reversion",
+      "economic_rationale": "Extremos de RSI refletem pressão de fluxo impaciente (liquidações, pânico, euforia) que paga pela liquidez e tende a reverter parcialmente.",
+      "inefficiency": "Impacto de preço temporário.",
+      "favorable": "Faixas laterais e liquidez alta.",
+      "unfavorable": "Tendências fortes.",
+      "entry_exit": "Compra com RSI < lower, vende com RSI > upper, sai quando o RSI cruza exit.",
+      "risks": "Pegar faca caindo; custos em timeframes curtos.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D2-02",
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_short",
+      "variant": "base",
+      "grid": {
+        "period": [
+          20,
+          48,
+          96
+        ],
+        "num_std": [
+          2.0,
+          2.5,
+          3.0
+        ]
+      },
+      "grid_size": 9,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.200205338809035,
+        "warmup_bars": 96,
+        "is_start_ms": 1600412400000,
+        "is_end_ms": 1726642800000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        6,
+        8,
+        2,
+        1
+      ],
+      "family": "Mean Reversion",
+      "economic_rationale": "Desvios de vários desvios-padrão da média recente são excessos temporários de liquidez que tendem a voltar à média.",
+      "inefficiency": "Prêmio de liquidez em choques de fluxo.",
+      "favorable": "Choques isolados sem tendência.",
+      "unfavorable": "Quebras de regime.",
+      "entry_exit": "Compra abaixo da banda inferior, vende acima da superior, sai ao cruzar a média.",
+      "risks": "Caudas gordas; perdas grandes em cascatas.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D2-03",
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_only",
+      "variant": "base",
+      "grid": {
+        "period": [
+          7,
+          14,
+          21
+        ],
+        "lower": [
+          20,
+          25,
+          30
+        ],
+        "upper": [
+          70,
+          75,
+          80
+        ],
+        "exit": [
+          50
+        ]
+      },
+      "grid_size": 27,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.2105293178188454,
+        "warmup_bars": 22,
+        "is_start_ms": 1600086600000,
+        "is_end_ms": 1726317000000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        6,
+        5,
+        2,
+        0
+      ],
+      "family": "Mean Reversion",
+      "economic_rationale": "Extremos de RSI refletem pressão de fluxo impaciente (liquidações, pânico, euforia) que paga pela liquidez e tende a reverter parcialmente.",
+      "inefficiency": "Impacto de preço temporário.",
+      "favorable": "Faixas laterais e liquidez alta.",
+      "unfavorable": "Tendências fortes.",
+      "entry_exit": "Compra com RSI < lower, vende com RSI > upper, sai quando o RSI cruza exit.",
+      "risks": "Pegar faca caindo; custos em timeframes curtos.",
+      "direction_note": "só comprado (vendido vira neutro)",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D2-04",
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_only",
+      "variant": "base",
+      "grid": {
+        "period": [
+          20,
+          48,
+          96
+        ],
+        "num_std": [
+          2.0,
+          2.5,
+          3.0
+        ]
+      },
+      "grid_size": 9,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.200205338809035,
+        "warmup_bars": 96,
+        "is_start_ms": 1600412400000,
+        "is_end_ms": 1726642800000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        6,
+        8,
+        2,
+        1
+      ],
+      "family": "Mean Reversion",
+      "economic_rationale": "Desvios de vários desvios-padrão da média recente são excessos temporários de liquidez que tendem a voltar à média.",
+      "inefficiency": "Prêmio de liquidez em choques de fluxo.",
+      "favorable": "Choques isolados sem tendência.",
+      "unfavorable": "Quebras de regime.",
+      "entry_exit": "Compra abaixo da banda inferior, vende acima da superior, sai ao cruzar a média.",
+      "risks": "Caudas gordas; perdas grandes em cascatas.",
+      "direction_note": "só comprado (vendido vira neutro)",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D2-05",
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_short",
+      "variant": "base",
+      "grid": {
+        "period": [
+          7,
+          14,
+          21
+        ],
+        "lower": [
+          20,
+          25,
+          30
+        ],
+        "upper": [
+          70,
+          75,
+          80
+        ],
+        "exit": [
+          50
+        ]
+      },
+      "grid_size": 27,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.2086470454026923,
+        "warmup_bars": 22,
+        "is_start_ms": 1600146000000,
+        "is_end_ms": 1726376400000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        6,
+        8,
+        2,
+        1
+      ],
+      "family": "Mean Reversion",
+      "economic_rationale": "Extremos de RSI refletem pressão de fluxo impaciente (liquidações, pânico, euforia) que paga pela liquidez e tende a reverter parcialmente.",
+      "inefficiency": "Impacto de preço temporário.",
+      "favorable": "Faixas laterais e liquidez alta.",
+      "unfavorable": "Tendências fortes.",
+      "entry_exit": "Compra com RSI < lower, vende com RSI > upper, sai quando o RSI cruza exit.",
+      "risks": "Pegar faca caindo; custos em timeframes curtos.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D2-06",
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short",
+      "variant": "base",
+      "grid": {
+        "period": [
+          10,
+          20,
+          40
+        ],
+        "num_std": [
+          2.0,
+          2.5,
+          3.0
+        ]
+      },
+      "grid_size": 9,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.193246634725074,
+        "warmup_bars": 40,
+        "is_start_ms": 1600632000000,
+        "is_end_ms": 1726862400000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        6,
+        13,
+        2,
+        2
+      ],
+      "family": "Mean Reversion",
+      "economic_rationale": "Desvios de vários desvios-padrão da média recente são excessos temporários de liquidez que tendem a voltar à média.",
+      "inefficiency": "Prêmio de liquidez em choques de fluxo.",
+      "favorable": "Choques isolados sem tendência.",
+      "unfavorable": "Quebras de regime.",
+      "entry_exit": "Compra abaixo da banda inferior, vende acima da superior, sai ao cruzar a média.",
+      "risks": "Caudas gordas; perdas grandes em cascatas.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    }
+  ],
+  "not_selected_due_to_daily_cap": [
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_only"
+    }
+  ],
+  "dropped": [
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short",
+      "variant": "base",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "base",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "base",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short",
+      "variant": "base",
+      "reason": "já testada (memória)"
+    }
+  ],
+  "holdout_policy": "holdout nunca avaliado (protocolo exploratório)"
+}

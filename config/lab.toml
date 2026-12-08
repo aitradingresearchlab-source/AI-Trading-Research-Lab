@@ -1,0 +1,359 @@
+# Configuração principal do AI Trading Research Lab.
+# Valores aqui são PADRÕES DE PESQUISA, não recomendações de investimento.
+# Para sobrescrever localmente, crie config/local.toml (ignorado pelo git)
+# com apenas as chaves que deseja mudar.
+
+[lab]
+name = "AI Trading Research Lab"
+data_dir = "data"
+database = "data/lab.db"
+log_level = "INFO"
+# Semente global: todo processo aleatório (permutações, amostragens) deriva dela.
+random_seed = 42
+# Processos paralelos para permutações (0 = todos os núcleos). Não faz parte do protocolo:
+# o resultado é idêntico com qualquer número de processos (sementes por permutação).
+workers = 0
+
+[execution]
+# Modos permitidos: "backtest" e "paper". "live" é bloqueado no código
+# (trading_lab/core/safety.py) e não pode ser ativado por configuração.
+mode = "backtest"
+
+[data]
+# Ativos canônicos. Cada exchange/mercado tem seu próprio símbolo nativo
+# (ver src/trading_lab/data/symbols.py). Séries de exchanges diferentes NUNCA
+# são combinadas nem tratadas como equivalentes.
+assets = ["BTC", "ETH", "SOL"]
+timeframes = ["15m", "1h", "4h", "1d"]
+history_start = "2020-01-01"
+# Guardar os arquivos originais baixados (ZIP/JSON) para auditoria/reprocessamento.
+keep_raw = true
+
+# Fontes públicas, sem chave:
+binance_bulk = "https://data.binance.vision"
+# Espelho oficial de dados de mercado spot (sem bloqueio regional):
+binance_spot_rest = "https://data-api.binance.vision"
+binance_futures_rest = "https://fapi.binance.com"
+hyperliquid_info = "https://api.hyperliquid.xyz/info"
+request_timeout_s = 30
+max_retries = 5
+
+[data.rate_limits]
+# Limites conservadores (fração dos limites publicados pelas exchanges).
+binance_bulk_requests_per_s = 8.0     # CDN de arquivos estáticos
+binance_bulk_workers = 4
+binance_rest_weight_per_min = 3000    # limite publicado: 6000/min por IP
+hyperliquid_weight_per_min = 800      # limite publicado: 1200/min por IP
+
+[costs]
+# Custos padrão conservadores para backtest (em pontos-base, 1 bp = 0,01%).
+# Devem ser revisados pela tabela de taxas vigente de cada corretora.
+taker_fee_bps = 5.0
+maker_fee_bps = 2.0
+slippage_bps = 2.0
+include_funding = true
+
+[validation]
+# PROTOCOLO DE VALIDAÇÃO (Fase 4). Estes valores são gravados como uma versão
+# imutável em `validation_protocols` no momento em que uma hipótese é registrada.
+# Mudar este arquivo NÃO altera hipóteses já registradas: elas são sempre julgadas
+# pelo protocolo com que foram registradas (ver docs/VALIDATION_METHODS.md).
+objective = "sharpe"                  # métrica otimizada e usada como estatística dos testes
+mode = "exploratory"                  # "exploratory" (APROVADO_EXPLORATORIO) | "definitive" (APROVADO)
+holdout_months = 12                   # últimos meses reservados, nunca vistos pelos gates 1-4
+min_holdout_months = 6
+
+# Gate 1: excelência in-sample (varredura de parâmetros + platô estável)
+in_sample_years = 4
+min_trades = 30
+gate1_min_sharpe = 0.75               # Sharpe anualizado mínimo dos parâmetros escolhidos (após custos)
+gate1_min_profit_factor = 1.10
+gate1_max_plausible_sharpe = 4.0      # acima disso: "perfeito demais" (suspeita de vazamento)
+gate1_min_plateau_ratio = 0.50        # mediana da vizinhança / valor escolhido
+gate1_min_positive_neighbors = 0.60   # fração de vizinhos com objetivo > 0
+
+# Gate 2: permutação in-sample (reotimização completa em cada caminho)
+permutations_in_sample = 1000
+p_value_in_sample = 0.01
+gate2_method = "bar"                  # hipótese nula principal (decide o gate)
+robustness_methods = ["block", "stationary_bootstrap"]   # nulas alternativas (relatadas)
+robustness_permutations = 200
+block_length = 0                      # 0 = automático (n^(1/3) barras)
+
+# Gate 3: walk-forward
+walk_forward_train_years = 4
+walk_forward_step_days = 30
+min_oos_years = 1.0
+gate3_min_sharpe = 0.0
+gate3_min_profit_factor = 1.0
+min_oos_trades = 15                   # menos que isso no OOS: INCONCLUSIVO
+
+# Gate 4: permutação walk-forward (permuta só depois da 1ª janela de treino)
+permutations_walk_forward = 200       # fase exploratória
+permutations_walk_forward_definitive = 1000
+p_value_wf_1y = 0.05
+p_value_wf_2y = 0.01
+
+# Controles adicionais (obrigatórios para aprovação)
+multiple_testing_method = "holm"      # "holm" (FWER) | "bh" (FDR)
+dsr_min = 0.95                        # Deflated Sharpe Ratio mínimo (probabilidade)
+snooping_alpha = 0.05                 # Reality Check de White / SPA de Hansen
+snooping_bootstrap = 1000
+cost_stress_multiplier = 2.0          # custos x2 no OOS devem manter Sharpe > 0
+holdout_alpha = 0.05
+holdout_permutations = 1000
+# Informativos
+monte_carlo_paths = 1000
+confidence_level = 0.95
+regime_trend_days = 200
+regime_vol_days = 30
+
+[risk]
+# Limites usados pelo paper trading e pelo gerenciador de risco (Fases 7-8).
+max_leverage = 2.0
+max_position_pct = 0.25
+max_daily_loss_pct = 0.03
+max_drawdown_kill_pct = 0.15
+
+[research]
+# Orçamento de pesquisa (aplicado pelo dashboard, pela fila de tarefas e pelo servidor MCP).
+max_hypotheses_per_day = 16           # registros de hipótese por dia UTC (cada um entra na família de testes)
+max_concurrent_jobs = 1               # tarefas pesadas simultâneas (validação, download, calibração)
+job_timeout_minutes = 120             # tempo máximo de qualquer tarefa em segundo plano
+
+[agents]
+# Sistema multiagente (Fase 6). Limites congelados no início de cada ciclo de pesquisa; o
+# servidor MCP e os hooks do Claude Code recusam qualquer ação que os ultrapasse.
+max_cycle_minutes = 180               # duração máxima de um ciclo (prazo gravado no início; teto dos modos diários)
+max_hypotheses_per_cycle = 4          # pré-registros por ciclo (além do limite diário em [research])
+max_backtests_per_cycle = 40          # backtests exploratórios por ciclo
+max_sweeps_per_cycle = 8              # varreduras de parâmetros por ciclo
+max_sweep_combos = 400                # combinações por varredura
+max_validations_per_cycle = 4         # validações (4 gates) por ciclo
+max_data_updates_per_cycle = 4        # atualizações de dados (APIs públicas) por ciclo
+max_paper_sessions = 3                # sessões de paper trading ativas ao mesmo tempo
+tool_timeout_seconds = 120            # backtest/varredura: tempo máximo por chamada
+validation_timeout_minutes = 30       # tarefa de validação: tempo máximo
+data_update_timeout_minutes = 30      # tarefa de atualização de dados: tempo máximo
+max_tokens_per_cycle = 4000000        # tokens do modelo (entrada + saída + cache), somados dos transcripts
+max_cost_usd_per_cycle = 15.0         # custo estimado de API do modelo por ciclo
+max_resumes_per_cycle = 2             # retomadas após interrupção (a cadeia soma contadores, tokens e custo)
+unpriced_model_policy = "block"       # modelo sem preço na tabela: "block" (recusa) ou "count_tokens_only"
+
+# Preços em USD por milhão de tokens (tabela de preços da API da Anthropic, consultada em 2026-12-05;
+# escritas de cache: 1,25× a entrada para 5 min e 2× para 1 h). Confira e atualize antes de usar:
+# preço errado aqui só afeta a estimativa de custo, nunca os resultados do laboratório.
+[agents.pricing.claude-opus-5-5]
+input = 4.0
+output = 20.0
+cache_write_5m = 5.0
+cache_write_1h = 8.0
+cache_read = 0.20
+
+[agents.pricing.claude-sonnet-5-5]
+input = 2.0
+output = 10.0
+cache_write_5m = 2.5
+cache_write_1h = 4.0
+cache_read = 0.10
+
+[agents.pricing.claude-haiku-5-5]
+input = 0.10
+output = 0.50
+cache_write_5m = 0.125
+cache_write_1h = 0.20
+cache_read = 0.01                     # Haiku: preços para prompts de até 100 mil tokens; leitura = 0,1× a entrada
+
+[agents.pricing.claude-fable-5-2]
+input = 8.0
+output = 40.0
+cache_write_5m = 10.0
+cache_write_1h = 16.0
+cache_read = 0.20
+
+[daily]
+# Rotina diária de pesquisa autônoma (docs/DAILY_RESEARCH.md). Cada modo só pode REDUZIR os tetos de
+# [agents]; valores acima do teto são cortados e o corte aparece no relatório. Python faz atualização de dados,
+# integridade, análise do histórico, backtests, gates, risco e relatório; o modelo de IA só formula hipóteses e
+# interpreta resultados, pelas ferramentas MCP do ciclo.
+default_mode = "padrao"               # economico | padrao | aprofundado
+schedule_time = "02:30"               # horário local da execução agendada (lab daily schedule)
+assets = ["BTC", "ETH", "SOL"]        # universo de ativos da rotina
+timeframes = ["1d", "4h"]             # timeframes da rotina
+venues = ["binance"]                  # binance | hyperliquid (séries nunca são combinadas entre exchanges)
+markets = ["perp"]                    # spot | perp
+update_data = true                    # atualizar dados das fontes públicas antes de pesquisar
+data_update_timeout_minutes = 30      # tempo máximo da atualização e da revalidação dos dados
+require_repeat_justification = true   # repetir estratégia+série já testada exige justificativa registrada
+ai_command = "claude"                 # executável do Claude Code (não editável pelo dashboard)
+poll_seconds = 3                      # intervalo do vigia (controles, custo, CPU, prazo)
+
+[daily.modes.economico]
+max_hypotheses = 1                    # estratégias (hipóteses) novas por execução
+max_backtests = 4
+max_sweeps = 1
+max_sweep_combos = 100
+max_validations = 1
+max_tokens = 800000
+max_cost_usd = 2.0                    # custo de API estimado (ciclo) e --max-budget-usd do Claude Code
+max_minutes = 45                      # duração máxima da execução inteira
+max_cpu_minutes = 30                  # CPU somada de todos os processos da execução
+validation_workers = 1                # processos das permutações (não muda resultados)
+nice = 10                             # prioridade de CPU dos processos da IA e da validação (0-19)
+coordinator_model = "haiku"           # modelo do coordenador; subagentes usam o modelo do próprio arquivo
+
+[daily.modes.padrao]
+max_hypotheses = 2
+max_backtests = 10
+max_sweeps = 2
+max_sweep_combos = 200
+max_validations = 2
+max_tokens = 2000000
+max_cost_usd = 6.0
+max_minutes = 90
+max_cpu_minutes = 90
+validation_workers = 2
+nice = 10
+coordinator_model = "sonnet"
+
+[daily.modes.aprofundado]
+max_hypotheses = 4
+max_backtests = 30
+max_sweeps = 6
+max_sweep_combos = 400
+max_validations = 4
+max_tokens = 4000000
+max_cost_usd = 15.0
+max_minutes = 180
+max_cpu_minutes = 360
+validation_workers = 4
+nice = 5
+coordinator_model = "sonnet"
+
+[paper]
+# Paper trading (simulação): só hipóteses com status APROVADO (protocolo definitivo) podem rodar.
+eligible_statuses = ["APROVADO"]
+default_capital = 10000.0
+
+[paper.execution]
+# Modelo de execução CONSERVADOR do paper trading em tempo real (docs/PAPER_TRADING.md). Toda ordem simulada é
+# a mercado (taker). Hipóteses de modelagem, não calibradas com o livro de ofertas: revise antes de confiar.
+latency_ms = 1000                     # da decisão (fechamento da barra) até a ordem chegar à exchange
+fee_bps_floor = 5.0                   # taxa usada = maior entre a do registro da hipótese e este piso
+slippage_bps_floor = 2.0              # slippage base = maior entre a do registro e este piso
+impact_coef_bps = 50.0                # impacto = coef * sqrt(participação no volume da barra), em bps
+max_participation = 0.01              # ordem limitada a esta fração do volume (quote) da barra; o resto é cancelado
+max_order_age_bars = 3                # ordem adiada (barra sem negociação) é cancelada depois de N barras
+
+[paper.limits]
+# Limites do paper trading em tempo real. Violação suspende (kill switch) a sessão ou toda a carteira.
+max_sessions = 5
+session_max_drawdown_pct = 0.15       # drawdown da sessão que a suspende
+session_max_daily_loss_pct = 0.05     # perda no dia UTC (vs. fechamento anterior ao dia) que suspende a sessão
+portfolio_max_drawdown_pct = 0.10     # drawdown da carteira (soma das sessões) que suspende todas
+portfolio_max_daily_loss_pct = 0.03   # perda da carteira no dia UTC que suspende todas
+max_gross_exposure = 2.0              # exposição bruta da carteira / patrimônio total (ordens são reduzidas)
+max_asset_concentration = 1.0         # exposição bruta em um ativo-base / patrimônio total (ordens são reduzidas)
+max_strategy_correlation = 0.8        # correlação dos retornos diários entre sessões; acima: suspende a mais nova
+correlation_min_days = 20             # dias com retorno em comum antes de medir a correlação
+underperformance_percentile = 0.01    # retorno prospectivo abaixo deste percentil histórico suspende a sessão
+min_bars_for_comparison = 10          # barras antes de comparar com a expectativa histórica
+stale_data_hours = 12.0               # sem barra nova processada por mais que isto (além do funding): suspende
+halt_on_data_gap = true               # lacuna de candles na série: suspende (nenhum preço é estimado)
+max_consecutive_errors = 3            # falhas operacionais seguidas que suspendem a sessão
+tracking_alert = 0.05                 # |patrimônio paper / motor - 1| acima disto gera alerta
+
+[paper.runner]
+poll_seconds = 60                     # intervalo do processo que atualiza dados e processa barras
+data_update_timeout_minutes = 10      # tempo máximo da atualização de dados de uma série
+
+[dashboard]
+port = 8501
+
+[desk]
+# Hyperliquid Live Trading Desk (v10, docs/LIVE_DESK.md). Dados públicos sem carteira, sem chave e sem depósito.
+# Nenhuma ordem real: o desk só simula com capital virtual.
+assets = ["BTC", "ETH", "SOL", "HYPE", "XRP", "DOGE", "BNB", "AVAX", "LINK", "SUI"]  # validados contra o meta
+info_url = "https://api.hyperliquid.xyz/info"
+ws_url = "wss://api.hyperliquid.xyz/ws"
+rest_weight_per_minute = 800          # limite publicado da API REST: 1200 de peso/min por IP (margem)
+max_subscriptions = 200               # teto local de assinaturas por conexão WebSocket
+ping_seconds = 30                     # heartbeat {"method":"ping"} (o SDK oficial usa 50 s; a conexão ociosa cai)
+idle_reconnect_seconds = 60           # sem nenhuma mensagem por este tempo: reconecta
+reconnect_max_seconds = 60            # espera máxima entre tentativas (exponencial com jitter)
+stale_seconds = 30                    # dado de um ativo mais velho que isto: "desatualizado"
+ctx_rest_seconds = 60                 # snapshot REST metaAndAssetCtxs (conferência e recuperação)
+candle_intervals = ["1m", "15m"]      # candles assinados para todos os ativos (o gráfico pede outros sob demanda)
+candle_backfill_bars = 500            # candles recuperados por REST ao iniciar/reconectar
+trades_keep_hours = 24                # negociações guardadas no banco do desk
+large_trade_usd = 100000.0            # "grande negociação": valor nocional >= este (regra fixa, não estatística)
+book_depth_bps = 50.0                 # profundidade usada no desequilíbrio do livro (distância do mid, bps)
+flush_seconds = 1.0                   # intervalo de gravação em lote
+api_port = 8765                       # API local só leitura (127.0.0.1) para os componentes animados
+
+[desk.scanner]
+# Sinais das estratégias EXISTENTES (parâmetros padrão) sobre os candles da Hyperliquid. Só registram sinal;
+# não abrem posições. São exploratórios: nenhuma dessas combinações foi validada na Hyperliquid.
+interval = "15m"
+strategies = ["ema_crossover", "trend_following", "macd_momentum", "rsi_mean_reversion", "bollinger_bands",
+              "donchian_breakout", "volume_breakout"]
+
+[desk.engine]
+# Execução simulada. Taxa e slippage base vêm de [paper.execution]; o slippage usado é o maior entre o piso e
+# metade do spread do livro no momento da execução. Limites de risco vêm de [paper.limits].
+poll_seconds = 2
+principal_capital = 10000.0           # capital virtual da carteira principal (só estratégias APROVADAS)
+sandbox_capital = 10000.0             # capital virtual do sandbox (estratégias experimentais)
+default_allocation = 0.10             # fração do capital por instância de estratégia
+default_stop_loss_pct = 0.02
+default_take_profit_pct = 0.04
+default_trailing_pct = 0.0            # 0 = sem trailing stop
+data_stale_seconds = 30               # dado desatualizado: nenhuma entrada nova
+halt_stale_seconds = 120              # dado ou conexão perdidos por mais que isto: motor suspenso
+equity_every_seconds = 60
+funding_settle_wait_seconds = 600      # espera pela taxa de funding liquidada antes de usar a prevista
+
+[desk.ai]
+# Limites MÁXIMOS de gasto com o Claude no desk. Não autorizam cobrança: a IA começa desligada (FREE MODE).
+daily_limit_usd = 1.0
+weekly_limit_usd = 5.0
+monthly_limit_usd = 20.0
+command = "claude"                    # Claude Code (instalador nativo no Windows)
+model = "claude-haiku-5-5"            # preço em [agents.pricing.<model>]
+max_output_tokens = 1500
+overhead_input_tokens = 40000         # contexto fixo do Claude Code (estimativa conservadora)
+safety_factor = 1.5                   # custo máximo estimado = tokens x preço x fator
+cache_ttl_hours = 6                   # mesma pergunta dentro do prazo: resposta do cache, custo 0
+hybrid_interval_minutes = 240         # HYBRID: no máximo uma consulta automática por intervalo
+call_timeout_seconds = 180
+
+[program]
+# Programa autônomo de pesquisa de 7 dias (docs/RESEARCH_PROGRAM.md). Só pesquisa e simulação: não abre ordens,
+# não usa chaves e não altera critérios de validação. Hipóteses são geradas de forma determinística pelo
+# catálogo (research/program_catalog.py) depois de consultar a memória de pesquisa (research/memory/).
+dir = "research/PROGRAM_7D"           # definição, estado, relatórios e logs do programa
+memory_dir = "research/memory"        # memória persistente de pesquisa (hipóteses, experimentos, descobertas...)
+timezone = "America/Sao_Paulo"
+start_time = "21:00"                  # horário local de início de cada dia do programa
+window_hours = 8                      # um dia novo só começa entre start_time e start_time + window_hours
+venues = ["binance"]
+markets = ["perp"]
+assets = ["BTC", "ETH", "SOL"]
+timeframes = ["15m", "1h", "4h"]
+update_data = true                    # atualizar dados públicos antes de cada dia
+data_update_timeout_minutes = 30
+# limites diários de processamento
+max_hypotheses_per_day = 6            # também vale [research].max_hypotheses_per_day (por dia UTC)
+max_grid_size = 36                    # combinações por hipótese
+max_day_minutes = 240                 # tempo de parede de um dia (somando tentativas)
+max_cpu_minutes_per_day = 600         # CPU dos processos de validação/backtest do dia
+validation_workers = 2                # processos das permutações (não muda resultados)
+validation_timeout_minutes = 60       # tempo máximo de uma validação (processo separado)
+max_attempts_per_day = 3              # retomadas automáticas de um dia que falhou
+max_attempts_per_hypothesis = 2       # validações reiniciadas depois de queda/tempo esgotado
+# IA: desligada por padrão (orçamento zero). Ligar exige autorização do usuário e só usa `lab daily run` com
+# estes tetos; nenhum recurso pago novo é contratado pelo programa.
+ai_enabled = false
+ai_max_tokens_per_day = 0
+ai_max_cost_usd_per_day = 0.0
+ai_max_cost_usd_total = 0.0

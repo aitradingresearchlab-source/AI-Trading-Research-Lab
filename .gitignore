@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Dados e resultados locais (nunca versionar dados de mercado nem o banco)
+data/raw/*
+data/parquet/*
+data/registry/*
+data/reports/*
+data/*.db
+data/*.db-*
+!data/**/.gitkeep
+logs/
+
+# Segredos
+.env
+config/local.toml
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+data/results/
+data/sweeps/
+data/agent_runs/
+data/logs/
+
+# Claude Code: configuração pessoal e pacotes gerados
+.claude/settings.local.json
+ai-trading-research-lab.zip

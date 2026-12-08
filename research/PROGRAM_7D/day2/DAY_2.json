@@ -1,0 +1,987 @@
+{
+  "program": "PROGRAM_7D",
+  "day": 2,
+  "family": "Mean Reversion",
+  "scheduled_night": "2026-12-06",
+  "status_at_report": "running",
+  "attempts": 2,
+  "started_at": "2026-12-07T00:08:15Z",
+  "prereg_sha256": "a5371182be00de6a014d7e070c18229bd93487ada0240d967ef4733c7615d150",
+  "memory_consulted": {
+    "sha256": "b215680901dd6562c70f3a18c2af68ce81d296171e4ab1bfa281f52142769945",
+    "n_hypotheses": 28,
+    "n_knowledge": 11,
+    "n_errors": 0,
+    "status_counts": {
+      "REPROVADO": 28
+    },
+    "limitations": [
+      "funding_451",
+      "usdt_not_usdc",
+      "single_venue",
+      "exploratory_mode",
+      "no_order_flow_in_panel",
+      "no_orderbook_oi",
+      "sol_history",
+      "ephemeral_cloud",
+      "holm_family_grows",
+      "holm_permutation_floor"
+    ]
+  },
+  "data_as_of": "2026-12-07T00:00:00Z",
+  "budget": {
+    "wall_min": 66.19,
+    "cpu_min": 9.47,
+    "max_day_minutes": 240,
+    "max_cpu_minutes_per_day": 600,
+    "max_hypotheses_per_day": 6,
+    "ai_tokens_total": 0,
+    "ai_cost_usd_total": 0.0,
+    "budget_exhausted": null
+  },
+  "steps": {
+    "guards": {
+      "status": "done",
+      "at": "2026-12-07T00:08:15Z",
+      "wall_s": 0.35,
+      "cpu_s": 0.0,
+      "protocol_sha256": "77945412db0a47cfa7436032467ce5a97bf442bcf9be24bb8855d85601ff2f38",
+      "holdout_evaluations": 0,
+      "ai_budget": {
+        "enabled": false,
+        "max_tokens_per_day": 0,
+        "max_cost_usd_per_day": 0.0,
+        "max_cost_usd_total": 0.0,
+        "spent_cost_usd": 0.0,
+        "spent_tokens": 0
+      }
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-07T00:08:32Z",
+      "wall_s": 17.06,
+      "cpu_s": 3.16,
+      "returncode": 0,
+      "log": "/home/user/ai-trading-research-lab/research/PROGRAM_7D/logs/day2/data_update.log"
+    },
+    "memory": {
+      "status": "done",
+      "at": "2026-12-07T00:08:33Z",
+      "wall_s": 0.54,
+      "cpu_s": 0.01,
+      "memory_sha256": "b215680901dd6562c70f3a18c2af68ce81d296171e4ab1bfa281f52142769945",
+      "n_hypotheses": 28
+    },
+    "plan": {
+      "status": "done",
+      "at": "2026-12-07T00:08:44Z",
+      "wall_s": 10.76,
+      "cpu_s": 2.4,
+      "prereg_sha256": "a5371182be00de6a014d7e070c18229bd93487ada0240d967ef4733c7615d150",
+      "n_hypotheses": 6,
+      "n_candidates": 32,
+      "n_dropped": 4,
+      "daily_cap": 6
+    },
+    "register": {
+      "status": "done",
+      "at": "2026-12-07T00:08:44Z",
+      "wall_s": 0.61,
+      "cpu_s": 0.88,
+      "registered": 6
+    },
+    "validate": {
+      "status": "done",
+      "at": "2026-12-08T17:45:25Z",
+      "wall_s": 3634.84,
+      "cpu_s": 0.16,
+      "validated": 3,
+      "gave_up": [],
+      "budget_exhausted": null
+    },
+    "analyze": {
+      "status": "done",
+      "at": "2026-12-08T17:45:39Z",
+      "wall_s": 13.42,
+      "cpu_s": 13.7,
+      "analyzed": 5
+    },
+    "knowledge": {
+      "status": "done",
+      "at": "2026-12-08T17:45:39Z",
+      "wall_s": 0.23,
+      "cpu_s": 0.09,
+      "added": [
+        "d2_holm_floor",
+        "d2_summary",
+        "d2_is_sharpe",
+        "d2_gate2",
+        "d2_costs",
+        "d2_vs_buy_hold",
+        "d2_by_timeframe",
+        "d2_by_direction",
+        "d2_by_strategy",
+        "d2_vs_memory"
+      ]
+    },
+    "ai": {
+      "status": "done",
+      "at": "2026-12-08T17:45:39Z",
+      "wall_s": 0.0,
+      "cpu_s": 0.0,
+      "skipped": "orçamento de IA = 0 (ai_enabled = false); nenhuma chamada paga foi feita"
+    }
+  },
+  "hypotheses": [
+    {
+      "id": 29,
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/15m",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "asset": "SOL",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0569 >= 0.01 (N = 1000)",
+      "grid_size": 27,
+      "search_space": {
+        "exit": [
+          50
+        ],
+        "lower": [
+          20,
+          25,
+          30
+        ],
+        "period": [
+          7,
+          14,
+          21
+        ],
+        "upper": [
+          70,
+          75,
+          80
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-07T00:08:44+00:00",
+      "finished_at": "2026-12-07T00:13:33+00:00",
+      "statement": "[PROGRAM_7D D2-01 · Mean Reversion] Extremos de RSI refletem pressão de fluxo impaciente (liquidações, pânico, euforia) que paga pela liquidez e tende a reverter parcialmente.",
+      "furthest_gate": 2,
+      "failed_gate": 2,
+      "selected_params": {
+        "exit": 50.0,
+        "lower": 30.0,
+        "period": 21,
+        "upper": 80.0
+      },
+      "is_metrics": {
+        "bars": 140256,
+        "n_trades": 473,
+        "profit_factor": 1.1346469944197672,
+        "sharpe": 0.8112914276065293,
+        "total_return": 2.532507895512398
+      },
+      "gate1_sharpe": 0.8112914276065293,
+      "gate2_p": 0.056943056943056944,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 34,
+      "layout": {
+        "is_start_ms": "2020-09-14T12:30:00Z",
+        "is_end_ms": "2024-09-14T12:30:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.2105293178188454
+      },
+      "key": "D2-01",
+      "analysis": {
+        "selected_params": {
+          "exit": 50.0,
+          "lower": 30.0,
+          "period": 21,
+          "upper": 80.0
+        },
+        "furthest_gate": 2,
+        "backtests": {
+          "in_sample": 113,
+          "in_sample_custos_2x": 114
+        }
+      }
+    },
+    {
+      "id": 30,
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/1h",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "asset": "SOL",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.035 < 0.75; profit factor IS 0.7959426284674367 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+      "grid_size": 9,
+      "search_space": {
+        "num_std": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "period": [
+          20,
+          48,
+          96
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-07T00:08:44+00:00",
+      "finished_at": "2026-12-07T00:13:38+00:00",
+      "statement": "[PROGRAM_7D D2-02 · Mean Reversion] Desvios de vários desvios-padrão da média recente são excessos temporários de liquidez que tendem a voltar à média.",
+      "furthest_gate": 1,
+      "failed_gate": 1,
+      "selected_params": {
+        "num_std": 3.0,
+        "period": 96
+      },
+      "is_metrics": {
+        "bars": 35064,
+        "n_trades": 163,
+        "profit_factor": 0.7959426284674367,
+        "sharpe": -0.035358275608949524,
+        "total_return": -0.9491397457619705
+      },
+      "gate1_sharpe": -0.035358275608949524,
+      "gate2_p": null,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 34,
+      "layout": {
+        "is_start_ms": "2020-09-18T07:00:00Z",
+        "is_end_ms": "2024-09-18T07:00:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.200205338809035
+      },
+      "key": "D2-02",
+      "analysis": {
+        "selected_params": {
+          "num_std": 3.0,
+          "period": 96
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 115,
+          "in_sample_custos_2x": 116
+        }
+      }
+    },
+    {
+      "id": 31,
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/15m",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "asset": "SOL",
+      "direction": "long_only",
+      "leverage": 1.0,
+      "status": "EM_TESTE",
+      "reason": null,
+      "grid_size": 27,
+      "search_space": {
+        "exit": [
+          50
+        ],
+        "lower": [
+          20,
+          25,
+          30
+        ],
+        "period": [
+          7,
+          14,
+          21
+        ],
+        "upper": [
+          70,
+          75,
+          80
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-07T00:08:44+00:00",
+      "finished_at": null,
+      "statement": "[PROGRAM_7D D2-03 · Mean Reversion] Extremos de RSI refletem pressão de fluxo impaciente (liquidações, pânico, euforia) que paga pela liquidez e tende a reverter parcialmente.",
+      "furthest_gate": 0,
+      "failed_gate": null,
+      "selected_params": null,
+      "is_metrics": null,
+      "gate1_sharpe": null,
+      "gate2_p": null,
+      "gate2_holm": null,
+      "family_size_at_test": null,
+      "layout": {
+        "is_start_ms": null,
+        "is_end_ms": null,
+        "holdout_start_ms": null,
+        "is_years": null,
+        "oos_years": null
+      },
+      "key": "D2-03",
+      "analysis": null
+    },
+    {
+      "id": 32,
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/1h",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "asset": "SOL",
+      "direction": "long_only",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.699 < 0.75",
+      "grid_size": 9,
+      "search_space": {
+        "num_std": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "period": [
+          20,
+          48,
+          96
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-07T00:08:44+00:00",
+      "finished_at": "2026-12-08T17:45:03+00:00",
+      "statement": "[PROGRAM_7D D2-04 · Mean Reversion] Desvios de vários desvios-padrão da média recente são excessos temporários de liquidez que tendem a voltar à média.",
+      "furthest_gate": 1,
+      "failed_gate": 1,
+      "selected_params": {
+        "num_std": 2.0,
+        "period": 96
+      },
+      "is_metrics": {
+        "bars": 35064,
+        "n_trades": 165,
+        "profit_factor": 1.123593558933385,
+        "sharpe": 0.6986476460021864,
+        "total_return": 1.6422915745456335
+      },
+      "gate1_sharpe": 0.6986476460021864,
+      "gate2_p": null,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 34,
+      "layout": {
+        "is_start_ms": "2020-09-18T07:00:00Z",
+        "is_end_ms": "2024-09-18T07:00:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.200205338809035
+      },
+      "key": "D2-04",
+      "analysis": {
+        "selected_params": {
+          "num_std": 2.0,
+          "period": 96
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 117,
+          "in_sample_custos_2x": 118
+        }
+      }
+    },
+    {
+      "id": 33,
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/1h",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "asset": "SOL",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.366 < 0.75",
+      "grid_size": 27,
+      "search_space": {
+        "exit": [
+          50
+        ],
+        "lower": [
+          20,
+          25,
+          30
+        ],
+        "period": [
+          7,
+          14,
+          21
+        ],
+        "upper": [
+          70,
+          75,
+          80
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-07T00:08:44+00:00",
+      "finished_at": "2026-12-08T17:45:19+00:00",
+      "statement": "[PROGRAM_7D D2-05 · Mean Reversion] Extremos de RSI refletem pressão de fluxo impaciente (liquidações, pânico, euforia) que paga pela liquidez e tende a reverter parcialmente.",
+      "furthest_gate": 1,
+      "failed_gate": 1,
+      "selected_params": {
+        "exit": 50.0,
+        "lower": 20.0,
+        "period": 21,
+        "upper": 80.0
+      },
+      "is_metrics": {
+        "bars": 35064,
+        "n_trades": 31,
+        "profit_factor": 1.2045415168371345,
+        "sharpe": 0.36617510676499826,
+        "total_return": 0.2890956226771648
+      },
+      "gate1_sharpe": 0.36617510676499826,
+      "gate2_p": null,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 34,
+      "layout": {
+        "is_start_ms": "2020-09-15T05:00:00Z",
+        "is_end_ms": "2024-09-15T05:00:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.2086470454026923
+      },
+      "key": "D2-05",
+      "analysis": {
+        "selected_params": {
+          "exit": 50.0,
+          "lower": 20.0,
+          "period": 21,
+          "upper": 80.0
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 119,
+          "in_sample_custos_2x": 120
+        }
+      }
+    },
+    {
+      "id": 34,
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/4h",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "SOLUSDT",
+      "timeframe": "4h",
+      "asset": "SOL",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.101 < 0.75; profit factor IS 0.7833773145234654 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+      "grid_size": 9,
+      "search_space": {
+        "num_std": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "period": [
+          10,
+          20,
+          40
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-07T00:08:44+00:00",
+      "finished_at": "2026-12-08T17:45:25+00:00",
+      "statement": "[PROGRAM_7D D2-06 · Mean Reversion] Desvios de vários desvios-padrão da média recente são excessos temporários de liquidez que tendem a voltar à média.",
+      "furthest_gate": 1,
+      "failed_gate": 1,
+      "selected_params": {
+        "num_std": 2.0,
+        "period": 10
+      },
+      "is_metrics": {
+        "bars": 8766,
+        "n_trades": 483,
+        "profit_factor": 0.7833773145234654,
+        "sharpe": -0.10070320832733932,
+        "total_return": -0.9524748832639695
+      },
+      "gate1_sharpe": -0.10070320832733932,
+      "gate2_p": null,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 34,
+      "layout": {
+        "is_start_ms": "2020-09-20T20:00:00Z",
+        "is_end_ms": "2024-09-20T20:00:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.193246634725074
+      },
+      "key": "D2-06",
+      "analysis": {
+        "selected_params": {
+          "num_std": 2.0,
+          "period": 10
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 121,
+          "in_sample_custos_2x": 122
+        }
+      }
+    }
+  ],
+  "carried_over_validated": [],
+  "dropped_candidates": [
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short",
+      "variant": "base",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "base",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "base",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short",
+      "variant": "base",
+      "reason": "já testada (memória)"
+    }
+  ],
+  "not_selected": [
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "rsi_mean_reversion",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_only"
+    },
+    {
+      "strategy": "bollinger_bands",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_only"
+    }
+  ],
+  "knowledge_added": [
+    {
+      "day": 2,
+      "evidence": {
+        "alpha": 0.01,
+        "best_adjusted_p": 0.03396603396603397,
+        "family_size": 34,
+        "permutations": 1000
+      },
+      "key": "d2_holm_floor",
+      "kind": "structural",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "Família de Holm com 34 hipóteses e 1000 permutações: melhor p ajustado possível no gate 2 = 0.0340 (limite 0.01). Nenhuma hipótese consegue passar no controle de comparações múltiplas com o protocolo atual."
+    },
+    {
+      "day": 2,
+      "evidence": {
+        "failed_gate": {
+          "1": [
+            30,
+            32,
+            33,
+            34
+          ],
+          "2": [
+            29
+          ],
+          "None": [
+            31
+          ]
+        },
+        "hypothesis_ids": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "status": {
+          "EM_TESTE": [
+            31
+          ],
+          "REPROVADO": [
+            29,
+            30,
+            32,
+            33,
+            34
+          ]
+        }
+      },
+      "key": "d2_summary",
+      "kind": "finding",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "Dia 2 (Mean Reversion): 6 hipóteses; status EM_TESTE 1, REPROVADO 5; falha por gate 1: 4, 2: 1, None: 1."
+    },
+    {
+      "day": 2,
+      "evidence": {
+        "by_hypothesis": {
+          "29": 0.8112914276065293,
+          "30": -0.035358275608949524,
+          "32": 0.6986476460021864,
+          "33": 0.36617510676499826,
+          "34": -0.10070320832733932
+        }
+      },
+      "key": "d2_is_sharpe",
+      "kind": "finding",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "Sharpe IS da melhor combinação por hipótese (dia 2): máximo 0.811 (#29), mediana 0.366; limite do gate 1 = 0.75."
+    },
+    {
+      "day": 2,
+      "evidence": {
+        "p_values": {
+          "29": 0.056943056943056944
+        }
+      },
+      "key": "d2_gate2",
+      "kind": "finding",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "1 hipóteses chegaram ao gate 2 (permutação); p-valores: #29 0.0569 (limite 0.01)."
+    },
+    {
+      "day": 2,
+      "evidence": {
+        "rows": [
+          {
+            "bt": [
+              113,
+              114
+            ],
+            "id": 29,
+            "sharpe": 0.8112914276065293,
+            "sharpe_2x": 0.5566474617719207
+          },
+          {
+            "bt": [
+              115,
+              116
+            ],
+            "id": 30,
+            "sharpe": -0.035358275608949524,
+            "sharpe_2x": -0.08395112143120294
+          },
+          {
+            "bt": [
+              117,
+              118
+            ],
+            "id": 32,
+            "sharpe": 0.6986476460021864,
+            "sharpe_2x": 0.6243862740376609
+          },
+          {
+            "bt": [
+              119,
+              120
+            ],
+            "id": 33,
+            "sharpe": 0.36617510676499826,
+            "sharpe_2x": 0.3419371950501144
+          },
+          {
+            "bt": [
+              121,
+              122
+            ],
+            "id": 34,
+            "sharpe": -0.10070320832733932,
+            "sharpe_2x": -0.2505743742712981
+          }
+        ]
+      },
+      "key": "d2_costs",
+      "kind": "finding",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "Custos 2x no in-sample: queda mediana de Sharpe 0.074; 3/5 seguem com Sharpe > 0 com custos dobrados."
+    },
+    {
+      "day": 2,
+      "evidence": {
+        "rows": [
+          {
+            "bh_price_only": 1.3595122628791407,
+            "bt": 113,
+            "id": 29,
+            "sharpe": 0.8112914276065293
+          },
+          {
+            "bh_price_only": 1.3762671982398051,
+            "bt": 115,
+            "id": 30,
+            "sharpe": -0.035358275608949524
+          },
+          {
+            "bh_price_only": 1.3762671982398051,
+            "bt": 117,
+            "id": 32,
+            "sharpe": 0.6986476460021864
+          },
+          {
+            "bh_price_only": 1.3666484026867944,
+            "bt": 119,
+            "id": 33,
+            "sharpe": 0.36617510676499826
+          },
+          {
+            "bh_price_only": 1.4075490010984562,
+            "bt": 121,
+            "id": 34,
+            "sharpe": -0.10070320832733932
+          }
+        ]
+      },
+      "key": "d2_vs_buy_hold",
+      "kind": "finding",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "0/5 hipóteses têm Sharpe IS acima do comprado 1x só de preço (sem funding) na mesma janela."
+    },
+    {
+      "day": 2,
+      "evidence": {
+        "15m": [
+          0.8112914276065293
+        ],
+        "1h": [
+          -0.035358275608949524,
+          0.6986476460021864,
+          0.36617510676499826
+        ],
+        "4h": [
+          -0.10070320832733932
+        ]
+      },
+      "key": "d2_by_timeframe",
+      "kind": "finding",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "Sharpe IS médio por timeframe (dia 2): 15m 0.811 (n=1), 1h 0.343 (n=3), 4h -0.101 (n=1)."
+    },
+    {
+      "day": 2,
+      "evidence": {
+        "long_only": [
+          0.6986476460021864
+        ],
+        "long_short": [
+          0.8112914276065293,
+          -0.035358275608949524,
+          0.36617510676499826,
+          -0.10070320832733932
+        ]
+      },
+      "key": "d2_by_direction",
+      "kind": "finding",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "Sharpe IS médio por direction (dia 2): long_only 0.699 (n=1), long_short 0.260 (n=4)."
+    },
+    {
+      "day": 2,
+      "evidence": {
+        "bollinger_bands": [
+          -0.035358275608949524,
+          0.6986476460021864,
+          -0.10070320832733932
+        ],
+        "rsi_mean_reversion": [
+          0.8112914276065293,
+          0.36617510676499826
+        ]
+      },
+      "key": "d2_by_strategy",
+      "kind": "finding",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "Sharpe IS médio por strategy (dia 2): bollinger_bands 0.188 (n=3), rsi_mean_reversion 0.589 (n=2)."
+    },
+    {
+      "day": 2,
+      "evidence": {
+        "day_ids": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "previous_ids": [
+          2,
+          4,
+          14,
+          19
+        ]
+      },
+      "key": "d2_vs_memory",
+      "kind": "finding",
+      "recorded_at": "2026-12-08T17:45:39Z",
+      "text": "Antes deste dia, as mesmas estratégias tinham 4 hipóteses com Sharpe IS médio -0.222; neste dia, 0.348."
+    }
+  ],
+  "errors": [
+    {
+      "day": 2,
+      "detail": "C:\\Users\\rajew\\Downloads\\AI_Trading_Research_Lab_v10.0_Windows\\ai-trading-research-lab\\research\\PROGRAM_7D\\logs\\day2\\validate_31.log",
+      "error": "hipótese #31: subprocesso terminou com timeout sem veredito",
+      "recorded_at": "2026-12-08T17:44:51Z",
+      "where": "validate"
+    }
+  ],
+  "holdout_evaluations": 0
+}

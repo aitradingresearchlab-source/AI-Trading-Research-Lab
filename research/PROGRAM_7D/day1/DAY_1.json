@@ -1,0 +1,956 @@
+{
+  "program": "PROGRAM_7D",
+  "day": 1,
+  "family": "Trend Following e Momentum",
+  "scheduled_night": "2026-12-05",
+  "status_at_report": "running",
+  "attempts": 1,
+  "started_at": "2026-12-06T00:07:18Z",
+  "prereg_sha256": "79ca5467851e93f4836f45d42f26e3db60553fedd9953067f3a68c446ff833fd",
+  "memory_consulted": {
+    "sha256": "ebb88dac9bae5fe75cef9b596f6314cf8b6b15f69ccbdab13b4bad3642e7bc45",
+    "n_hypotheses": 22,
+    "n_knowledge": 1,
+    "n_errors": 0,
+    "status_counts": {
+      "REPROVADO": 22
+    },
+    "limitations": [
+      "funding_451",
+      "usdt_not_usdc",
+      "single_venue",
+      "exploratory_mode",
+      "no_order_flow_in_panel",
+      "no_orderbook_oi",
+      "sol_history",
+      "ephemeral_cloud",
+      "holm_family_grows"
+    ]
+  },
+  "data_as_of": "2026-12-06T00:00:00Z",
+  "budget": {
+    "wall_min": 2.16,
+    "cpu_min": 2.12,
+    "max_day_minutes": 240,
+    "max_cpu_minutes_per_day": 600,
+    "max_hypotheses_per_day": 6,
+    "ai_tokens_total": 0,
+    "ai_cost_usd_total": 0.0,
+    "budget_exhausted": null
+  },
+  "steps": {
+    "guards": {
+      "status": "done",
+      "at": "2026-12-06T00:07:18Z",
+      "wall_s": 0.5,
+      "cpu_s": 0.01,
+      "protocol_sha256": "77945412db0a47cfa7436032467ce5a97bf442bcf9be24bb8855d85601ff2f38",
+      "holdout_evaluations": 0,
+      "ai_budget": {
+        "enabled": false,
+        "max_tokens_per_day": 0,
+        "max_cost_usd_per_day": 0.0,
+        "max_cost_usd_total": 0.0,
+        "spent_cost_usd": 0.0,
+        "spent_tokens": 0
+      }
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-06T00:07:36Z",
+      "wall_s": 17.42,
+      "cpu_s": 3.27,
+      "returncode": 0,
+      "log": "/home/user/ai-trading-research-lab/research/PROGRAM_7D/logs/day1/data_update.log"
+    },
+    "memory": {
+      "status": "done",
+      "at": "2026-12-06T00:07:36Z",
+      "wall_s": 0.25,
+      "cpu_s": 0.01,
+      "memory_sha256": "ebb88dac9bae5fe75cef9b596f6314cf8b6b15f69ccbdab13b4bad3642e7bc45",
+      "n_hypotheses": 22
+    },
+    "plan": {
+      "status": "done",
+      "at": "2026-12-06T00:07:49Z",
+      "wall_s": 12.57,
+      "cpu_s": 2.23,
+      "prereg_sha256": "79ca5467851e93f4836f45d42f26e3db60553fedd9953067f3a68c446ff833fd",
+      "n_hypotheses": 6,
+      "n_candidates": 20,
+      "n_dropped": 7,
+      "daily_cap": 6
+    },
+    "register": {
+      "status": "done",
+      "at": "2026-12-06T00:07:49Z",
+      "wall_s": 0.67,
+      "cpu_s": 0.96,
+      "registered": 6
+    },
+    "validate": {
+      "status": "done",
+      "at": "2026-12-06T00:09:22Z",
+      "wall_s": 92.86,
+      "cpu_s": 114.9,
+      "validated": 6,
+      "gave_up": [],
+      "budget_exhausted": null
+    },
+    "analyze": {
+      "status": "done",
+      "at": "2026-12-06T00:09:27Z",
+      "wall_s": 5.27,
+      "cpu_s": 5.6,
+      "analyzed": 6
+    },
+    "knowledge": {
+      "status": "done",
+      "at": "2026-12-06T00:09:27Z",
+      "wall_s": 0.01,
+      "cpu_s": 0.01,
+      "added": [
+        "d1_holm_floor",
+        "d1_summary",
+        "d1_is_sharpe",
+        "d1_gate2",
+        "d1_costs",
+        "d1_vs_buy_hold",
+        "d1_by_timeframe",
+        "d1_by_strategy",
+        "d1_vs_memory"
+      ]
+    },
+    "ai": {
+      "status": "done",
+      "at": "2026-12-06T00:09:27Z",
+      "wall_s": 0.0,
+      "cpu_s": 0.0,
+      "skipped": "orçamento de IA = 0 (ai_enabled = false); nenhuma chamada paga foi feita"
+    }
+  },
+  "hypotheses": [
+    {
+      "id": 23,
+      "strategy": "ema_crossover",
+      "series": "binance/perp/ETHUSDT/15m",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "asset": "ETH",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): profit factor IS 1.0866394707424034 < 1.1",
+      "grid_size": 16,
+      "search_space": {
+        "fast": [
+          16,
+          32,
+          48,
+          96
+        ],
+        "slow": [
+          192,
+          288,
+          384,
+          480
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-06T00:07:49+00:00",
+      "finished_at": "2026-12-06T00:08:09+00:00",
+      "statement": "[PROGRAM_7D D1-01 · Trend Following e Momentum] Tendências de cripto persistem porque a informação se difunde devagar e o fluxo segue o desempenho recente; o cruzamento de médias captura essa persistência.",
+      "furthest_gate": 1,
+      "failed_gate": 1,
+      "selected_params": {
+        "fast": 16,
+        "slow": 384
+      },
+      "is_metrics": {
+        "bars": 140256,
+        "n_trades": 853,
+        "profit_factor": 1.0866394707424034,
+        "sharpe": 1.1707899821895487,
+        "total_return": 10.51652687635954
+      },
+      "gate1_sharpe": 1.1707899821895487,
+      "gate2_p": null,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 28,
+      "layout": {
+        "is_start_ms": "2020-01-06T00:00:00Z",
+        "is_end_ms": "2024-01-06T00:00:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.9018936801277664
+      },
+      "key": "D1-01",
+      "analysis": {
+        "selected_params": {
+          "fast": 16,
+          "slow": 384
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 101,
+          "in_sample_custos_2x": 102
+        }
+      }
+    },
+    {
+      "id": 24,
+      "strategy": "trend_following",
+      "series": "binance/perp/ETHUSDT/15m",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "asset": "ETH",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.050 < 0.75; profit factor IS 0.9670204531947579 < 1.1; platô instável: mediana da vizinhança / escolhido = -5.762854754847081 < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+      "grid_size": 18,
+      "search_space": {
+        "lookback": [
+          96,
+          192,
+          384
+        ],
+        "threshold": [
+          0.0,
+          0.01
+        ],
+        "trend": [
+          384,
+          672,
+          960
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-06T00:07:49+00:00",
+      "finished_at": "2026-12-06T00:08:28+00:00",
+      "statement": "[PROGRAM_7D D1-02 · Trend Following e Momentum] Momentum de série temporal: o retorno passado de médio prazo prevê o sinal do retorno futuro, principalmente quando confirmado pela tendência longa.",
+      "furthest_gate": 1,
+      "failed_gate": 1,
+      "selected_params": {
+        "lookback": 384,
+        "threshold": 0.01,
+        "trend": 384
+      },
+      "is_metrics": {
+        "bars": 140256,
+        "n_trades": 2817,
+        "profit_factor": 0.9670204531947579,
+        "sharpe": 0.04981905296634423,
+        "total_return": -0.5905796897413388
+      },
+      "gate1_sharpe": 0.04981905296634423,
+      "gate2_p": null,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 28,
+      "layout": {
+        "is_start_ms": "2020-01-11T00:00:00Z",
+        "is_end_ms": "2024-01-11T00:00:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.8882044261921058
+      },
+      "key": "D1-02",
+      "analysis": {
+        "selected_params": {
+          "lookback": 384,
+          "threshold": 0.01,
+          "trend": 384
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 103,
+          "in_sample_custos_2x": 104
+        }
+      }
+    },
+    {
+      "id": 25,
+      "strategy": "macd_momentum",
+      "series": "binance/perp/ETHUSDT/15m",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "asset": "ETH",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS -0.604 < 0.75; profit factor IS 0.6111832717492454 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6",
+      "grid_size": 18,
+      "search_space": {
+        "fast": [
+          8,
+          12,
+          16
+        ],
+        "signal": [
+          5,
+          9
+        ],
+        "slow": [
+          21,
+          26,
+          34
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-06T00:07:49+00:00",
+      "finished_at": "2026-12-06T00:08:45+00:00",
+      "statement": "[PROGRAM_7D D1-03 · Trend Following e Momentum] A aceleração do momentum antecede continuação de curto prazo porque participantes ancorados ajustam expectativas devagar.",
+      "furthest_gate": 1,
+      "failed_gate": 1,
+      "selected_params": {
+        "fast": 16,
+        "signal": 9,
+        "slow": 34
+      },
+      "is_metrics": {
+        "bars": 140256,
+        "n_trades": 474,
+        "profit_factor": 0.6111832717492454,
+        "sharpe": -0.6042380814525152,
+        "total_return": -1.0
+      },
+      "gate1_sharpe": -0.6042380814525152,
+      "gate2_p": null,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 28,
+      "layout": {
+        "is_start_ms": "2020-01-01T10:45:00Z",
+        "is_end_ms": "2024-01-01T10:45:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.914356605065024
+      },
+      "key": "D1-03",
+      "analysis": {
+        "selected_params": {
+          "fast": 16,
+          "signal": 9,
+          "slow": 34
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 105,
+          "in_sample_custos_2x": 106
+        }
+      }
+    },
+    {
+      "id": 26,
+      "strategy": "ema_crossover",
+      "series": "binance/perp/ETHUSDT/1h",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "asset": "ETH",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): profit factor IS 1.0561912801177202 < 1.1",
+      "grid_size": 16,
+      "search_space": {
+        "fast": [
+          6,
+          12,
+          24,
+          48
+        ],
+        "slow": [
+          72,
+          120,
+          168,
+          240
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-06T00:07:49+00:00",
+      "finished_at": "2026-12-06T00:08:51+00:00",
+      "statement": "[PROGRAM_7D D1-04 · Trend Following e Momentum] Tendências de cripto persistem porque a informação se difunde devagar e o fluxo segue o desempenho recente; o cruzamento de médias captura essa persistência.",
+      "furthest_gate": 1,
+      "failed_gate": 1,
+      "selected_params": {
+        "fast": 6,
+        "slow": 72
+      },
+      "is_metrics": {
+        "bars": 35064,
+        "n_trades": 884,
+        "profit_factor": 1.0561912801177202,
+        "sharpe": 1.08923994148265,
+        "total_return": 7.742726083829254
+      },
+      "gate1_sharpe": 1.08923994148265,
+      "gate2_p": null,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 28,
+      "layout": {
+        "is_start_ms": "2020-01-11T00:00:00Z",
+        "is_end_ms": "2024-01-11T00:00:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.8882044261921058
+      },
+      "key": "D1-04",
+      "analysis": {
+        "selected_params": {
+          "fast": 6,
+          "slow": 72
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 107,
+          "in_sample_custos_2x": 108
+        }
+      }
+    },
+    {
+      "id": 27,
+      "strategy": "trend_following",
+      "series": "binance/perp/ETHUSDT/4h",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "ETHUSDT",
+      "timeframe": "4h",
+      "asset": "ETH",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 2 (Teste de permutação in-sample): p = 0.0430 >= 0.01 (N = 1000)",
+      "grid_size": 18,
+      "search_space": {
+        "lookback": [
+          6,
+          18,
+          42
+        ],
+        "threshold": [
+          0.0,
+          0.03
+        ],
+        "trend": [
+          42,
+          84,
+          180
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-06T00:07:49+00:00",
+      "finished_at": "2026-12-06T00:09:15+00:00",
+      "statement": "[PROGRAM_7D D1-05 · Trend Following e Momentum] Momentum de série temporal: o retorno passado de médio prazo prevê o sinal do retorno futuro, principalmente quando confirmado pela tendência longa.",
+      "furthest_gate": 2,
+      "failed_gate": 2,
+      "selected_params": {
+        "lookback": 42,
+        "threshold": 0.03,
+        "trend": 180
+      },
+      "is_metrics": {
+        "bars": 8766,
+        "n_trades": 377,
+        "profit_factor": 1.17200181145525,
+        "sharpe": 0.8679099890053521,
+        "total_return": 3.05279096358721
+      },
+      "gate1_sharpe": 0.8679099890053521,
+      "gate2_p": 0.04295704295704296,
+      "gate2_holm": 0.9450549450549451,
+      "family_size_at_test": 28,
+      "layout": {
+        "is_start_ms": "2020-01-31T00:00:00Z",
+        "is_end_ms": "2024-01-31T00:00:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.8334474104494638
+      },
+      "key": "D1-05",
+      "analysis": {
+        "selected_params": {
+          "lookback": 42,
+          "threshold": 0.03,
+          "trend": 180
+        },
+        "furthest_gate": 2,
+        "backtests": {
+          "in_sample": 109,
+          "in_sample_custos_2x": 110
+        }
+      }
+    },
+    {
+      "id": 28,
+      "strategy": "macd_momentum",
+      "series": "binance/perp/ETHUSDT/1h",
+      "venue": "binance",
+      "market": "perp",
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "asset": "ETH",
+      "direction": "long_short",
+      "leverage": 1.0,
+      "status": "REPROVADO",
+      "reason": "Gate 1 (Excelência in-sample): Sharpe IS 0.026 < 0.75; profit factor IS 0.9557451510593914 < 1.1; platô instável: mediana da vizinhança / escolhido = -10.88593922923267 < 0.5; vizinhos com Sharpe > 0: 0.2857142857142857 < 0.6",
+      "grid_size": 18,
+      "search_space": {
+        "fast": [
+          8,
+          12,
+          16
+        ],
+        "signal": [
+          5,
+          9
+        ],
+        "slow": [
+          21,
+          26,
+          34
+        ]
+      },
+      "registered_by": "ai:program",
+      "registered_at": "2026-12-06T00:07:49+00:00",
+      "finished_at": "2026-12-06T00:09:22+00:00",
+      "statement": "[PROGRAM_7D D1-06 · Trend Following e Momentum] A aceleração do momentum antecede continuação de curto prazo porque participantes ancorados ajustam expectativas devagar.",
+      "furthest_gate": 1,
+      "failed_gate": 1,
+      "selected_params": {
+        "fast": 16,
+        "signal": 9,
+        "slow": 34
+      },
+      "is_metrics": {
+        "bars": 35064,
+        "n_trades": 2232,
+        "profit_factor": 0.9557451510593914,
+        "sharpe": 0.02609948674006793,
+        "total_return": -0.7208503120210412
+      },
+      "gate1_sharpe": 0.02609948674006793,
+      "gate2_p": null,
+      "gate2_holm": 1.0,
+      "family_size_at_test": 28,
+      "layout": {
+        "is_start_ms": "2020-01-02T19:00:00Z",
+        "is_end_ms": "2024-01-02T19:00:00Z",
+        "holdout_start_ms": "2025-11-30T16:00:00Z",
+        "is_years": 4.0,
+        "oos_years": 1.9106776180698153
+      },
+      "key": "D1-06",
+      "analysis": {
+        "selected_params": {
+          "fast": 16,
+          "signal": 9,
+          "slow": 34
+        },
+        "furthest_gate": 1,
+        "backtests": {
+          "in_sample": 111,
+          "in_sample_custos_2x": 112
+        }
+      }
+    }
+  ],
+  "carried_over_validated": [],
+  "dropped_candidates": [
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    }
+  ],
+  "not_selected": [
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    }
+  ],
+  "knowledge_added": [
+    {
+      "day": 1,
+      "evidence": {
+        "alpha": 0.01,
+        "best_adjusted_p": 0.027972027972027972,
+        "family_size": 28,
+        "permutations": 1000
+      },
+      "key": "d1_holm_floor",
+      "kind": "structural",
+      "recorded_at": "2026-12-06T00:09:27Z",
+      "text": "Família de Holm com 28 hipóteses e 1000 permutações: melhor p ajustado possível no gate 2 = 0.0280 (limite 0.01). Nenhuma hipótese consegue passar no controle de comparações múltiplas com o protocolo atual."
+    },
+    {
+      "day": 1,
+      "evidence": {
+        "failed_gate": {
+          "1": [
+            23,
+            24,
+            25,
+            26,
+            28
+          ],
+          "2": [
+            27
+          ]
+        },
+        "hypothesis_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "status": {
+          "REPROVADO": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        }
+      },
+      "key": "d1_summary",
+      "kind": "finding",
+      "recorded_at": "2026-12-06T00:09:27Z",
+      "text": "Dia 1 (Trend Following e Momentum): 6 hipóteses; status REPROVADO 6; falha por gate 1: 5, 2: 1."
+    },
+    {
+      "day": 1,
+      "evidence": {
+        "by_hypothesis": {
+          "23": 1.1707899821895487,
+          "24": 0.04981905296634423,
+          "25": -0.6042380814525152,
+          "26": 1.08923994148265,
+          "27": 0.8679099890053521,
+          "28": 0.02609948674006793
+        }
+      },
+      "key": "d1_is_sharpe",
+      "kind": "finding",
+      "recorded_at": "2026-12-06T00:09:27Z",
+      "text": "Sharpe IS da melhor combinação por hipótese (dia 1): máximo 1.171 (#23), mediana 0.459; limite do gate 1 = 0.75."
+    },
+    {
+      "day": 1,
+      "evidence": {
+        "p_values": {
+          "27": 0.04295704295704296
+        }
+      },
+      "key": "d1_gate2",
+      "kind": "finding",
+      "recorded_at": "2026-12-06T00:09:27Z",
+      "text": "1 hipóteses chegaram ao gate 2 (permutação); p-valores: #27 0.0430 (limite 0.01)."
+    },
+    {
+      "day": 1,
+      "evidence": {
+        "rows": [
+          {
+            "bt": [
+              101,
+              102
+            ],
+            "id": 23,
+            "sharpe": 1.1707899821895487,
+            "sharpe_2x": 0.7894973993995489
+          },
+          {
+            "bt": [
+              103,
+              104
+            ],
+            "id": 24,
+            "sharpe": 0.04981905296634423,
+            "sharpe_2x": -1.3171896941888461
+          },
+          {
+            "bt": [
+              105,
+              106
+            ],
+            "id": 25,
+            "sharpe": -0.6042380814525152,
+            "sharpe_2x": -0.9080281536137952
+          },
+          {
+            "bt": [
+              107,
+              108
+            ],
+            "id": 26,
+            "sharpe": 1.08923994148265,
+            "sharpe_2x": 0.6854901143385451
+          },
+          {
+            "bt": [
+              109,
+              110
+            ],
+            "id": 27,
+            "sharpe": 0.8679099890053521,
+            "sharpe_2x": 0.6592406762242181
+          },
+          {
+            "bt": [
+              111,
+              112
+            ],
+            "id": 28,
+            "sharpe": 0.02609948674006793,
+            "sharpe_2x": -0.9174995547468322
+          }
+        ]
+      },
+      "key": "d1_costs",
+      "kind": "finding",
+      "recorded_at": "2026-12-06T00:09:27Z",
+      "text": "Custos 2x no in-sample: queda mediana de Sharpe 0.393; 3/6 seguem com Sharpe > 0 com custos dobrados."
+    },
+    {
+      "day": 1,
+      "evidence": {
+        "rows": [
+          {
+            "bh_price_only": 1.2319483621529685,
+            "bt": 101,
+            "id": 23,
+            "sharpe": 1.1707899821895487
+          },
+          {
+            "bh_price_only": 1.2493519341930526,
+            "bt": 103,
+            "id": 24,
+            "sharpe": 0.04981905296634423
+          },
+          {
+            "bh_price_only": 1.2459457455038214,
+            "bt": 105,
+            "id": 25,
+            "sharpe": -0.6042380814525152
+          },
+          {
+            "bh_price_only": 1.2663233413160604,
+            "bt": 107,
+            "id": 26,
+            "sharpe": 1.08923994148265
+          },
+          {
+            "bh_price_only": 1.1752330093020347,
+            "bt": 109,
+            "id": 27,
+            "sharpe": 0.8679099890053521
+          },
+          {
+            "bh_price_only": 1.277899817271359,
+            "bt": 111,
+            "id": 28,
+            "sharpe": 0.02609948674006793
+          }
+        ]
+      },
+      "key": "d1_vs_buy_hold",
+      "kind": "finding",
+      "recorded_at": "2026-12-06T00:09:27Z",
+      "text": "0/6 hipóteses têm Sharpe IS acima do comprado 1x só de preço (sem funding) na mesma janela."
+    },
+    {
+      "day": 1,
+      "evidence": {
+        "15m": [
+          1.1707899821895487,
+          0.04981905296634423,
+          -0.6042380814525152
+        ],
+        "1h": [
+          1.08923994148265,
+          0.02609948674006793
+        ],
+        "4h": [
+          0.8679099890053521
+        ]
+      },
+      "key": "d1_by_timeframe",
+      "kind": "finding",
+      "recorded_at": "2026-12-06T00:09:27Z",
+      "text": "Sharpe IS médio por timeframe (dia 1): 15m 0.205 (n=3), 1h 0.558 (n=2), 4h 0.868 (n=1)."
+    },
+    {
+      "day": 1,
+      "evidence": {
+        "ema_crossover": [
+          1.1707899821895487,
+          1.08923994148265
+        ],
+        "macd_momentum": [
+          -0.6042380814525152,
+          0.02609948674006793
+        ],
+        "trend_following": [
+          0.04981905296634423,
+          0.8679099890053521
+        ]
+      },
+      "key": "d1_by_strategy",
+      "kind": "finding",
+      "recorded_at": "2026-12-06T00:09:27Z",
+      "text": "Sharpe IS médio por strategy (dia 1): ema_crossover 1.130 (n=2), macd_momentum -0.289 (n=2), trend_following 0.459 (n=2)."
+    },
+    {
+      "day": 1,
+      "evidence": {
+        "day_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "previous_ids": [
+          1,
+          3,
+          6,
+          9,
+          11,
+          13,
+          20,
+          21,
+          22
+        ]
+      },
+      "key": "d1_vs_memory",
+      "kind": "finding",
+      "recorded_at": "2026-12-06T00:09:27Z",
+      "text": "Antes deste dia, as mesmas estratégias tinham 9 hipóteses com Sharpe IS médio 0.786; neste dia, 0.433."
+    }
+  ],
+  "errors": [],
+  "holdout_evaluations": 0
+}

@@ -1,0 +1,58 @@
+{
+  "enabledMcpjsonServers": ["trading-lab"],
+  "permissions": {
+    "allow": [
+      "mcp__trading-lab__lab_status",
+      "mcp__trading-lab__validation_rules",
+      "mcp__trading-lab__start_cycle",
+      "mcp__trading-lab__cycle_status",
+      "mcp__trading-lab__checkpoint_cycle",
+      "mcp__trading-lab__resume_cycle",
+      "mcp__trading-lab__stop_cycle",
+      "mcp__trading-lab__list_assets",
+      "mcp__trading-lab__query_datasets",
+      "mcp__trading-lab__request_data_update",
+      "mcp__trading-lab__get_job",
+      "mcp__trading-lab__list_strategies",
+      "mcp__trading-lab__run_backtest",
+      "mcp__trading-lab__run_parameter_sweep",
+      "mcp__trading-lab__register_hypothesis",
+      "mcp__trading-lab__run_validation",
+      "mcp__trading-lab__run_statistical_test",
+      "mcp__trading-lab__get_results",
+      "mcp__trading-lab__list_hypotheses",
+      "mcp__trading-lab__record_decision",
+      "mcp__trading-lab__risk_report",
+      "mcp__trading-lab__generate_report",
+      "mcp__trading-lab__paper_status",
+      "mcp__trading-lab__paper_start",
+      "mcp__trading-lab__paper_step",
+      "mcp__trading-lab__paper_stop"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Edit(./src/trading_lab/core/safety.py)",
+      "Write(./src/trading_lab/core/safety.py)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "*", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/lab_guard.py\" pre", "timeout": 30}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "mcp__trading-lab__.*", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/lab_guard.py\" post", "timeout": 30}]}
+    ],
+    "SubagentStop": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/lab_guard.py\" stop", "timeout": 30}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/lab_guard.py\" stop", "timeout": 30}]}
+    ]
+  }
+}

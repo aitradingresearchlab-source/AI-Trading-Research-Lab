@@ -1,0 +1,145 @@
+{
+  "run": "RESEARCH_RUN_001",
+  "written_at": "2026-12-05T20:05:00Z",
+  "written_by": "ai:claude-code (sessão interativa; sem chamadas adicionais de API)",
+  "status_note": "Escrito ANTES de qualquer backtest, varredura ou validação destas hipóteses. Nenhum campo deste arquivo pode ser alterado depois do registro; o sha256 dele fica no audit_log.",
+  "settings": {
+    "venue_market": "binance/perp (USDⓈ-M, margem e cotação em USDT)",
+    "assets": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+    "timeframes": ["15m", "1h", "4h"],
+    "initial_capital": 10000,
+    "capital_currency_note": "Pedido: 10.000 USDC. Os perpétuos BTCUSDT/ETHUSDT/SOLUSDT da Binance são cotados e liquidados em USDT. O motor contabiliza tudo na moeda de cotação da série, portanto o capital simulado é 10.000 USDT. USDC e USDT não são tratados como equivalentes e nenhuma conversão é feita (não há série de câmbio USDC/USDT armazenada).",
+    "leverage": 1.0,
+    "direction_default": "long_short",
+    "costs": "padrão do laboratório: taxa taker 5 bps por lado, slippage 2 bps por lado, funding real armazenado; estresse de custos 1,5x/2x/3x feito pelo protocolo",
+    "data_as_of": "2026-12-05T00:00:00Z",
+    "data_end_note": "Candles até 2026-12-04; funding até 2026-11-30 16:00 UTC (API REST de futuros bloqueada com HTTP 451 neste ambiente). O motor recorta perpétuos ao fim do funding.",
+    "history": "maior período armazenado e íntegro: BTC/ETH desde 2020-01-01, SOL desde 2020-09-14 (lançamento do contrato)",
+    "protocol_id": 1,
+    "protocol_sha256": "77945412db0a47cfa7436032467ce5a97bf442bcf9be24bb8855d85601ff2f38",
+    "protocol_mode": "exploratory",
+    "protocol_mode_consequence": "O status máximo possível é APROVADO_EXPLORATORIO. O holdout final (últimos 12 meses) NÃO é avaliado neste modo e permanece intocado. Mudar o modo para 'definitive' é decisão humana com ADR e não será feita por este agente.",
+    "seed": 42,
+    "max_duration_hours": 8,
+    "extra_api_budget_usd": 0
+  },
+  "binding_rejection_rule": "Uma hipótese é REPROVADA se falhar em qualquer um dos 4 gates ou em qualquer controle adicional do protocolo 77945412db0a (Holm na família inteira de hipóteses do banco, Deflated Sharpe, Reality Check/SPA, estresse de custos 2x). É INCONCLUSIVA se não houver operações ou dados suficientes. Nenhum limite será alterado depois de ver resultados.",
+  "analysis_rules": [
+    "Exploração e escolha de parâmetros só no in-sample (gate 1); fora da amostra só aprova ou reprova.",
+    "Backtests descritivos de risco: janela in-sample para hipóteses reprovadas nos gates 1 ou 2; in-sample + fora da amostra (sem o holdout) para as que chegaram ao gate 3. Nenhum backtest toca o holdout.",
+    "Benchmark: comprado 1x na mesma série e janela (calculado pelo motor).",
+    "Toda tentativa fica registrada, inclusive as reprovadas."
+  ],
+  "hypotheses": [
+    {
+      "key": "H01", "category": "momentum", "strategy": "trend_following", "series": "binance/perp/ETHUSDT/1h", "direction": "long_short",
+      "grid": {"lookback": [24, 72, 168, 336], "trend": [168, 336, 720], "threshold": [0.0, 0.02]},
+      "economic_rationale": "Momentum de série temporal: informação se difunde devagar entre participantes de cripto e o fluxo de fundos segue o desempenho recente, então retornos de 1 a 14 dias tendem a continuar.",
+      "inefficiency": "Subreação a notícias e comportamento de manada (fluxo que persegue desempenho).",
+      "favorable": "Tendências longas e persistentes (2020-2021, 2023-2024).",
+      "unfavorable": "Mercados laterais com reversões rápidas; sinais falsos geram custos.",
+      "entry_exit": "Comprado quando ROC(lookback) > threshold e preço > SMA(trend); vendido quando ROC < -threshold e preço < SMA(trend); neutro caso contrário. Sinal no fechamento, execução na abertura da barra seguinte.",
+      "risks": "Quedas bruscas na virada de regime; giro alto no 1h; dependência de poucos períodos de tendência forte.",
+      "specific_failure_signal": "Sharpe OOS <= 0 ou ganho concentrado em um único ano."
+    },
+    {
+      "key": "H02", "category": "reversão à média", "strategy": "rsi_mean_reversion", "series": "binance/perp/BTCUSDT/15m", "direction": "long_short",
+      "grid": {"period": [7, 14, 21], "lower": [15, 20, 25], "upper": [75, 80, 85], "exit": [50]},
+      "economic_rationale": "No intradiário, pressão de fluxo de curta duração (liquidações, ordens a mercado grandes) desloca o preço além do valor de equilíbrio, e quem fornece liquidez é pago por isso com reversão parcial.",
+      "inefficiency": "Impacto de preço temporário de fluxo impaciente.",
+      "favorable": "Mercado em faixa, volatilidade moderada, liquidez alta.",
+      "unfavorable": "Tendências fortes e quebras de regime, quando o extremo continua.",
+      "entry_exit": "Compra quando RSI(period) < lower; vende quando RSI > upper; sai quando o RSI volta a cruzar 50.",
+      "risks": "Custos dominam no 15m (muitas operações); perdas grandes em cascatas de liquidação que não revertem.",
+      "specific_failure_signal": "Profit factor < 1 após custos ou reprovação no estresse de custos."
+    },
+    {
+      "key": "H03", "category": "volatilidade (expansão)", "strategy": "donchian_breakout", "series": "binance/perp/ETHUSDT/1h", "direction": "long_short",
+      "grid": {"entry": [24, 48, 72, 120, 168], "exit": [12, 24, 48]},
+      "economic_rationale": "Depois de compressão de volatilidade, o rompimento da faixa de vários dias aciona ordens de stop e reposicionamento, e a expansão de volatilidade tende a continuar na direção do rompimento.",
+      "inefficiency": "Concentração de stops e reavaliação lenta depois de faixas longas.",
+      "favorable": "Transições de faixa para tendência; choques de volatilidade direcionais.",
+      "unfavorable": "Rompimentos falsos frequentes em mercado lateral.",
+      "entry_exit": "Compra no fechamento acima da máxima das últimas entry barras; vende abaixo da mínima das últimas entry barras; sai na mínima/máxima das últimas exit barras.",
+      "risks": "Sequências longas de rompimentos falsos; deslizamento em rompimentos rápidos.",
+      "specific_failure_signal": "Sharpe in-sample abaixo do limite ou p de permutação acima de 0,01."
+    },
+    {
+      "key": "H04", "category": "funding rate", "strategy": "funding_rate", "series": "binance/perp/ETHUSDT/1h", "direction": "long_short",
+      "grid": {"lookback": [8, 24, 72, 168], "upper": [0.0002, 0.0003, 0.0005], "lower": [-0.0001, 0.0]},
+      "economic_rationale": "Funding alto revela demanda alavancada lotada de um lado; esse posicionamento tende a se desfazer e o lado contrário ainda recebe o funding.",
+      "inefficiency": "Prêmio pago por especuladores alavancados e risco de desalavancagem forçada.",
+      "favorable": "Euforia com funding persistentemente alto seguida de correção.",
+      "unfavorable": "Tendências fortes em que o funding fica alto por muito tempo e o preço segue subindo.",
+      "entry_exit": "Vende quando a média do funding conhecido (lookback barras) > upper; compra quando < lower; neutro entre os dois.",
+      "risks": "Ficar vendido em alta prolongada; o funding recebido não compensa a perda de preço.",
+      "specific_failure_signal": "Reprovação em qualquer gate; diagnóstico: resultado dependente de poucos episódios."
+    },
+    {
+      "key": "H05", "category": "funding rate", "strategy": "funding_rate", "series": "binance/perp/SOLUSDT/4h", "direction": "long_short",
+      "grid": {"lookback": [6, 12, 24, 48], "upper": [0.0002, 0.0003, 0.0005], "lower": [-0.0001, 0.0]},
+      "economic_rationale": "Mesma tese da H04 num ativo com base de varejo maior e alavancagem mais extrema, onde a lotação de posições deveria ser mais forte.",
+      "inefficiency": "Prêmio de alavancagem do varejo e liquidações em cascata.",
+      "favorable": "Picos de funding em euforia ou pânico.",
+      "unfavorable": "Funding alto persistente durante a valorização de 2021 e 2023-2024.",
+      "entry_exit": "Igual à H04, com lookback de 1 a 8 dias em barras de 4h.",
+      "risks": "Volatilidade alta do SOL; histórico menor (desde 2020-09).",
+      "specific_failure_signal": "Reprovação em qualquer gate."
+    },
+    {
+      "key": "H06", "category": "volume", "strategy": "volume_breakout", "series": "binance/perp/BTCUSDT/1h", "direction": "long_short",
+      "grid": {"lookback": [24, 48, 96], "volume_mult": [2.0, 3.0, 4.0], "hold": [4, 12, 24]},
+      "economic_rationale": "Rompimentos de faixa com volume muito acima do normal indicam chegada de informação ou de fluxo grande que continua nas horas seguintes.",
+      "inefficiency": "Incorporação gradual de fluxo informado.",
+      "favorable": "Notícias e choques de fluxo direcionais.",
+      "unfavorable": "Picos de volume por liquidação que revertem logo.",
+      "entry_exit": "Entra na direção do rompimento da máxima/mínima das últimas lookback barras quando o volume > volume_mult x média; mantém por hold barras.",
+      "risks": "Poucas ocorrências; reversões depois de picos de liquidação.",
+      "specific_failure_signal": "Menos de 30 operações no in-sample (INCONCLUSIVO) ou reprovação em gate."
+    },
+    {
+      "key": "H07", "category": "liquidez (fluxo forçado)", "strategy": "bollinger_bands", "series": "binance/perp/SOLUSDT/15m", "direction": "long_short",
+      "grid": {"period": [48, 96, 192], "num_std": [2.5, 3.0, 3.5]},
+      "economic_rationale": "Desvios extremos de 2,5 a 3,5 desvios-padrão em 15 minutos refletem falta momentânea de liquidez (liquidações, livro raso); fornecer liquidez nesses momentos é remunerado pela volta parcial à média.",
+      "inefficiency": "Prêmio de liquidez em choques de fluxo forçado.",
+      "favorable": "Choques isolados em mercado sem tendência.",
+      "unfavorable": "Quedas em cascata e quebras de regime que não revertem.",
+      "entry_exit": "Compra no fechamento abaixo da banda inferior; vende acima da superior; sai ao cruzar a média móvel.",
+      "risks": "Pegar faca caindo; custos no 15m; caudas gordas do SOL.",
+      "specific_failure_signal": "Profit factor < 1 após custos ou reprovação no estresse de custos."
+    },
+    {
+      "key": "H08", "category": "momentum (aceleração)", "strategy": "macd_momentum", "series": "binance/perp/SOLUSDT/1h", "direction": "long_short",
+      "grid": {"fast": [8, 12, 16], "slow": [21, 26, 34, 50], "signal": [5, 9, 13]},
+      "economic_rationale": "Aceleração do momentum de curto prazo antecede continuação porque participantes ancorados ajustam expectativas devagar.",
+      "inefficiency": "Ancoragem e ajuste lento de expectativas.",
+      "favorable": "Tendências de horas a dias com aceleração clara.",
+      "unfavorable": "Ruído intradiário alto; muitas inversões de sinal.",
+      "entry_exit": "Comprado quando a linha MACD está acima da sua linha de sinal; vendido quando abaixo (sempre posicionado após o aquecimento).",
+      "risks": "Giro muito alto; custos; sinal sempre posicionado.",
+      "specific_failure_signal": "Sharpe in-sample < 0,75 ou falha no estresse de custos."
+    },
+    {
+      "key": "H09", "category": "regime de mercado", "strategy": "trend_following", "series": "binance/perp/BTCUSDT/1h", "direction": "long_only",
+      "grid": {"lookback": [72, 168, 336], "trend": [240, 480, 960], "threshold": [0.0, 0.02]},
+      "economic_rationale": "Retornos de cripto dependem do regime: em regime de alta (preço acima da média de 10 a 40 dias) o prêmio de risco do BTC é positivo e o momentum continua; fora dele, ficar fora evita a maior parte das quedas.",
+      "inefficiency": "Persistência de regimes e prêmio de risco variável no tempo.",
+      "favorable": "Mercados de alta longos.",
+      "unfavorable": "Regimes curtos e alternados; quedas rápidas antes de o filtro reagir.",
+      "entry_exit": "Comprado quando ROC(lookback) > threshold e preço > SMA(trend); fora caso contrário (sem posição vendida).",
+      "risks": "Atraso na saída em quedas abruptas; exposição só comprada ao BTC.",
+      "specific_failure_signal": "Reprovação em gate; diagnóstico: não superar o comprado 1x em Sharpe."
+    },
+    {
+      "key": "H10", "category": "tendência", "strategy": "ema_crossover", "series": "binance/perp/SOLUSDT/4h", "direction": "long_short",
+      "grid": {"fast": [5, 10, 15, 20, 25, 30, 40], "slow": [50, 75, 100, 150, 200]},
+      "economic_rationale": "Tendências de semanas em ativos de alta volatilidade como o SOL persistem o bastante para cobrir custos quando seguidas por cruzamento de médias.",
+      "inefficiency": "Subreação e manada em ativos de varejo.",
+      "favorable": "Ciclos de alta e baixa longos (2021, 2023-2024).",
+      "unfavorable": "Faixas longas com cruzamentos repetidos.",
+      "entry_exit": "Comprado quando EMA(fast) > EMA(slow); vendido quando abaixo.",
+      "risks": "Drawdowns grandes em lateralização; histórico menor do SOL.",
+      "specific_failure_signal": "Reprovação em gate."
+    }
+  ]
+}

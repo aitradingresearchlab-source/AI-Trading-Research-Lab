@@ -1,0 +1,52 @@
+[
+  {
+    "key": "funding_451",
+    "text": "A API REST de futuros da Binance responde HTTP 451 neste ambiente; o funding armazenado termina em 2026-11-30 16:00 UTC e o motor recorta os perpétuos nesse ponto. Novos candles não ampliam a janela dos perpétuos enquanto o funding não for atualizado.",
+    "recorded_at": "2026-12-05T20:20:20Z"
+  },
+  {
+    "key": "usdt_not_usdc",
+    "text": "Os perpétuos usados são cotados em USDT; o capital simulado é em USDT. USDC e USDT não são tratados como equivalentes.",
+    "recorded_at": "2026-12-05T20:20:20Z"
+  },
+  {
+    "key": "single_venue",
+    "text": "Só a Binance tem histórico suficiente (≥ 4 anos de in-sample + 1 de fora da amostra + 12 meses de holdout). Resultados de uma exchange não são transferidos para outra.",
+    "recorded_at": "2026-12-05T20:20:20Z"
+  },
+  {
+    "key": "exploratory_mode",
+    "text": "Protocolo em modo exploratório: o status máximo é APROVADO_EXPLORATORIO e o holdout final nunca é avaliado pelo programa. Aprovação não é garantia de rentabilidade.",
+    "recorded_at": "2026-12-05T20:20:20Z"
+  },
+  {
+    "key": "no_order_flow_in_panel",
+    "text": "Os candles têm taker_buy_base/quote, mas o Panel do motor de validação não os carrega. Hipóteses de microestrutura (fluxo agressor, desequilíbrio de book) não são testáveis sem mudar o código de validação, o que muda o hash do protocolo; o Dia 5 usa volume_breakout (volume total).",
+    "recorded_at": "2026-12-05T20:20:20Z"
+  },
+  {
+    "key": "no_orderbook_oi",
+    "text": "Não há livro de ofertas, open interest nem liquidações armazenados; 'desequilíbrios de mercado' só podem ser estudados via funding.",
+    "recorded_at": "2026-12-05T20:20:20Z"
+  },
+  {
+    "key": "sol_history",
+    "text": "SOLUSDT perp começa em 2020-09-14; com aquecimento longo pode não sobrar 1 ano de fora da amostra. O gerador descarta a combinação antes do registro em vez de registrar algo inconclusivo.",
+    "recorded_at": "2026-12-05T20:20:20Z"
+  },
+  {
+    "key": "ephemeral_cloud",
+    "text": "Quando o laboratório roda num contêiner de nuvem efêmero, o estado some ao reciclar o contêiner (não há remoto git). A operação contínua confiável é na máquina do usuário.",
+    "recorded_at": "2026-12-05T20:20:20Z"
+  },
+  {
+    "key": "holm_family_grows",
+    "text": "A correção de Holm usa a família inteira do banco: cada hipótese nova torna o limite efetivo mais rigoroso para todas as seguintes.",
+    "recorded_at": "2026-12-05T20:20:20Z"
+  },
+  {
+    "key": "holm_permutation_floor",
+    "text": "Com 1000 permutações o menor p possível no gate 2 é 1/1001 = 0.000999. Com a família de Holm do banco em 28 hipóteses, mesmo esse p ajustado fica em 0.0280 ≥ 0.01: o controle adicional de comparações múltiplas não pode ser satisfeito por nenhuma hipótese enquanto a família tiver mais de 10 hipóteses. Mudar permutações ou α é mudança de protocolo e exige decisão humana.",
+    "recorded_at": "2026-12-06T00:09:27Z"
+  }
+]

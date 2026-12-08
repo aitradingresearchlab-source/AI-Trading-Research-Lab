@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-trading-research-lab"
+version = "10.0.0"
+description = "Laboratório autônomo de pesquisa quantitativa de estratégias de cripto (somente pesquisa e paper trading)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "pyarrow>=14",
+    "requests>=2.31",
+    "plotly>=5.18",
+    "streamlit>=1.40",
+    "fpdf2>=2.7",
+    "psutil>=5.9",
+    "tzdata>=2024.1",  # zoneinfo no Windows (America/Sao_Paulo)
+    "websockets>=12",  # Live Trading Desk: WebSocket público da Hyperliquid (somente leitura)
+]
+
+[project.optional-dependencies]
+# VectorBT é opcional: usado apenas para varreduras rápidas e verificação cruzada
+# do motor próprio. O motor oficial (fonte da verdade) é NumPy puro.
+vectorbt = ["vectorbt>=0.26"]
+# Servidor MCP para integração com agentes de IA (Fase 6). Usa a API v2 do SDK.
+mcp = ["mcp>=2.0"]
+dev = ["pytest>=8", "pytest-cov>=4"]
+
+[project.scripts]
+lab = "trading_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+trading_lab = ["storage/schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m \"not network\""
+markers = [
+    "network: testes que acessam APIs públicas (desativados por padrão; rode com -m network)",
+    "slow: testes demorados (permutações, walk-forward)",
+]

@@ -1,0 +1,12 @@
+# Dependências principais (equivalente a `pip install -e .`)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+pyarrow>=14
+requests>=2.31
+plotly>=5.18
+streamlit>=1.40
+fpdf2>=2.7
+psutil>=5.9
+tzdata>=2024.1
+# Versões exatas testadas com Python 3.12: requirements-lock-py312.txt (usado por setup_windows.bat)

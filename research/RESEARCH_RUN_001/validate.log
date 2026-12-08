@@ -1,0 +1,142 @@
+H01: validando hipótese #13 (trend_following binance/perp/ETHUSDT/1h)
+    Gate 1: varredura in-sample
+    Gate 1: PASSOU 
+    Gate 2: 1000 permutações (bar) com reotimização completa
+    Gate 2: 100/1000
+    Gate 2: 200/1000
+    Gate 2: 300/1000
+    Gate 2: 400/1000
+    Gate 2: 500/1000
+    Gate 2: 600/1000
+    Gate 2: 700/1000
+    Gate 2: 800/1000
+    Gate 2: 900/1000
+    Gate 2: 1000/1000
+    Nula alternativa block: 200 permutações
+    block: 20/200
+    block: 40/200
+    block: 60/200
+    block: 80/200
+    block: 100/200
+    block: 120/200
+    block: 140/200
+    block: 160/200
+    block: 180/200
+    block: 200/200
+    Nula alternativa stationary_bootstrap: 200 permutações
+    stationary_bootstrap: 20/200
+    stationary_bootstrap: 40/200
+    stationary_bootstrap: 60/200
+    stationary_bootstrap: 80/200
+    stationary_bootstrap: 100/200
+    stationary_bootstrap: 120/200
+    stationary_bootstrap: 140/200
+    stationary_bootstrap: 160/200
+    stationary_bootstrap: 180/200
+    stationary_bootstrap: 200/200
+    Gate 2: FALHOU p=0.0250
+H01: REPROVADO — Gate 2 (Teste de permutação in-sample): p = 0.0250 >= 0.01 (N = 1000)  (33.7 s)
+H02: validando hipótese #14 (rsi_mean_reversion binance/perp/BTCUSDT/15m)
+    Gate 1: varredura in-sample
+    Gate 1: FALHOU Sharpe IS -0.388 < 0.75; profit factor IS 0.4721697422982304 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6
+H02: REPROVADO — Gate 1 (Excelência in-sample): Sharpe IS -0.388 < 0.75; profit factor IS 0.4721697422982304 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.0 < 0.6  (27.7 s)
+H03: validando hipótese #15 (donchian_breakout binance/perp/ETHUSDT/1h)
+    Gate 1: varredura in-sample
+    Gate 1: FALHOU Sharpe IS 0.298 < 0.75; profit factor IS 1.0062415782688934 < 1.1
+H03: REPROVADO — Gate 1 (Excelência in-sample): Sharpe IS 0.298 < 0.75; profit factor IS 1.0062415782688934 < 1.1  (4.2 s)
+H04: validando hipótese #16 (funding_rate binance/perp/ETHUSDT/1h)
+    Gate 1: varredura in-sample
+    Gate 1: FALHOU Sharpe IS -0.017 < 0.75; profit factor IS 0.8094897808951339 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5
+H04: REPROVADO — Gate 1 (Excelência in-sample): Sharpe IS -0.017 < 0.75; profit factor IS 0.8094897808951339 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5  (4.9 s)
+H05: validando hipótese #17 (funding_rate binance/perp/SOLUSDT/4h)
+    Gate 1: varredura in-sample
+    Gate 1: FALHOU Sharpe IS 0.388 < 0.75; profit factor IS 0.9820629909800759 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2857142857142857 < 0.6
+H05: REPROVADO — Gate 1 (Excelência in-sample): Sharpe IS 0.388 < 0.75; profit factor IS 0.9820629909800759 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2857142857142857 < 0.6  (1.2 s)
+H06: validando hipótese #18 (volume_breakout binance/perp/BTCUSDT/1h)
+    Gate 1: varredura in-sample
+    Gate 1: FALHOU Sharpe IS 0.072 < 0.75; profit factor IS 0.9583639273452255 < 1.1
+H06: REPROVADO — Gate 1 (Excelência in-sample): Sharpe IS 0.072 < 0.75; profit factor IS 0.9583639273452255 < 1.1  (5.1 s)
+H07: validando hipótese #19 (bollinger_bands binance/perp/SOLUSDT/15m)
+    Gate 1: varredura in-sample
+    Gate 1: FALHOU Sharpe IS -0.200 < 0.75; profit factor IS 0.894555520477765 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.4 < 0.6
+H07: REPROVADO — Gate 1 (Excelência in-sample): Sharpe IS -0.200 < 0.75; profit factor IS 0.894555520477765 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.4 < 0.6  (15.8 s)
+H08: validando hipótese #20 (macd_momentum binance/perp/SOLUSDT/1h)
+    Gate 1: varredura in-sample
+    Gate 1: FALHOU Sharpe IS -0.015 < 0.75; profit factor IS 0.8590124253591216 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2727272727272727 < 0.6
+H08: REPROVADO — Gate 1 (Excelência in-sample): Sharpe IS -0.015 < 0.75; profit factor IS 0.8590124253591216 < 1.1; platô instável: mediana da vizinhança / escolhido = nan < 0.5; vizinhos com Sharpe > 0: 0.2727272727272727 < 0.6  (5.7 s)
+H09: validando hipótese #21 (trend_following binance/perp/BTCUSDT/1h)
+    Gate 1: varredura in-sample
+    Gate 1: PASSOU 
+    Gate 2: 1000 permutações (bar) com reotimização completa
+    Gate 2: 100/1000
+    Gate 2: 200/1000
+    Gate 2: 300/1000
+    Gate 2: 400/1000
+    Gate 2: 500/1000
+    Gate 2: 600/1000
+    Gate 2: 700/1000
+    Gate 2: 800/1000
+    Gate 2: 900/1000
+    Gate 2: 1000/1000
+    Nula alternativa block: 200 permutações
+    block: 20/200
+    block: 40/200
+    block: 60/200
+    block: 80/200
+    block: 100/200
+    block: 120/200
+    block: 140/200
+    block: 160/200
+    block: 180/200
+    block: 200/200
+    Nula alternativa stationary_bootstrap: 200 permutações
+    stationary_bootstrap: 20/200
+    stationary_bootstrap: 40/200
+    stationary_bootstrap: 60/200
+    stationary_bootstrap: 80/200
+    stationary_bootstrap: 100/200
+    stationary_bootstrap: 120/200
+    stationary_bootstrap: 140/200
+    stationary_bootstrap: 160/200
+    stationary_bootstrap: 180/200
+    stationary_bootstrap: 200/200
+    Gate 2: FALHOU p=0.1019
+H09: REPROVADO — Gate 2 (Teste de permutação in-sample): p = 0.1019 >= 0.01 (N = 1000)  (28.3 s)
+H10: validando hipótese #22 (ema_crossover binance/perp/SOLUSDT/4h)
+    Gate 1: varredura in-sample
+    Gate 1: PASSOU 
+    Gate 2: 1000 permutações (bar) com reotimização completa
+    Gate 2: 100/1000
+    Gate 2: 200/1000
+    Gate 2: 300/1000
+    Gate 2: 400/1000
+    Gate 2: 500/1000
+    Gate 2: 600/1000
+    Gate 2: 700/1000
+    Gate 2: 800/1000
+    Gate 2: 900/1000
+    Gate 2: 1000/1000
+    Nula alternativa block: 200 permutações
+    block: 20/200
+    block: 40/200
+    block: 60/200
+    block: 80/200
+    block: 100/200
+    block: 120/200
+    block: 140/200
+    block: 160/200
+    block: 180/200
+    block: 200/200
+    Nula alternativa stationary_bootstrap: 200 permutações
+    stationary_bootstrap: 20/200
+    stationary_bootstrap: 40/200
+    stationary_bootstrap: 60/200
+    stationary_bootstrap: 80/200
+    stationary_bootstrap: 100/200
+    stationary_bootstrap: 120/200
+    stationary_bootstrap: 140/200
+    stationary_bootstrap: 160/200
+    stationary_bootstrap: 180/200
+    stationary_bootstrap: 200/200
+    Gate 2: FALHOU p=0.0380
+H10: REPROVADO — Gate 2 (Teste de permutação in-sample): p = 0.0380 >= 0.01 (N = 1000)  (20.4 s)

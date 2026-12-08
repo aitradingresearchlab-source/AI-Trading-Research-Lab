@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "trading-lab": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "trading_lab.mcp_server.server"],
+      "env": {}
+    }
+  }
+}

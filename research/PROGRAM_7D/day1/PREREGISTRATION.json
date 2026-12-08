@@ -1,0 +1,451 @@
+{
+  "program": "PROGRAM_7D",
+  "day": 1,
+  "family": "Trend Following e Momentum",
+  "written_at": "2026-12-06T00:07:49Z",
+  "data_as_of": "2026-12-06T00:00:00Z",
+  "protocol_sha256": "77945412db0a47cfa7436032467ce5a97bf442bcf9be24bb8855d85601ff2f38",
+  "memory_sha256": "ebb88dac9bae5fe75cef9b596f6314cf8b6b15f69ccbdab13b4bad3642e7bc45",
+  "memory_consulted": {
+    "sha256": "ebb88dac9bae5fe75cef9b596f6314cf8b6b15f69ccbdab13b4bad3642e7bc45",
+    "n_hypotheses": 22,
+    "n_knowledge": 1,
+    "n_errors": 0,
+    "status_counts": {
+      "REPROVADO": 22
+    },
+    "limitations": [
+      "funding_451",
+      "usdt_not_usdc",
+      "single_venue",
+      "exploratory_mode",
+      "no_order_flow_in_panel",
+      "no_orderbook_oi",
+      "sol_history",
+      "ephemeral_cloud",
+      "holm_family_grows"
+    ]
+  },
+  "settings": {
+    "leverage": 1.0,
+    "costs": "fee/slippage do config, funding incluído",
+    "seed": 42
+  },
+  "selection_rule": "candidatos do catálogo pré-registrado, sem os já testados (estratégia, série, direção), sem grades fora dos limites e sem séries com histórico insuficiente; ordem por menor cobertura na memória (célula, ativo, timeframe), rodízio entre itens; limite diário de hipóteses. Nenhum resultado de desempenho é usado.",
+  "hypotheses": [
+    {
+      "key": "D1-01",
+      "strategy": "ema_crossover",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_short",
+      "variant": "trend",
+      "grid": {
+        "fast": [
+          16,
+          32,
+          48,
+          96
+        ],
+        "slow": [
+          192,
+          288,
+          384,
+          480
+        ]
+      },
+      "grid_size": 16,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.9018936801277664,
+        "warmup_bars": 480,
+        "is_start_ms": 1578268800000,
+        "is_end_ms": 1704499200000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        4,
+        2,
+        1,
+        0
+      ],
+      "family": "Trend Following e Momentum",
+      "economic_rationale": "Tendências de cripto persistem porque a informação se difunde devagar e o fluxo segue o desempenho recente; o cruzamento de médias captura essa persistência.",
+      "inefficiency": "Subreação e comportamento de manada.",
+      "favorable": "Tendências longas e persistentes.",
+      "unfavorable": "Faixas laterais com cruzamentos repetidos.",
+      "entry_exit": "Posição na direção do sinal de EMA(fast) − EMA(slow); troca quando o sinal inverte.",
+      "risks": "Drawdowns em lateralização; giro e custos em timeframes curtos.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D1-02",
+      "strategy": "trend_following",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_short",
+      "variant": "trend",
+      "grid": {
+        "lookback": [
+          96,
+          192,
+          384
+        ],
+        "trend": [
+          384,
+          672,
+          960
+        ],
+        "threshold": [
+          0.0,
+          0.01
+        ]
+      },
+      "grid_size": 18,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.8882044261921058,
+        "warmup_bars": 960,
+        "is_start_ms": 1578700800000,
+        "is_end_ms": 1704931200000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        4,
+        2,
+        1,
+        0
+      ],
+      "family": "Trend Following e Momentum",
+      "economic_rationale": "Momentum de série temporal: o retorno passado de médio prazo prevê o sinal do retorno futuro, principalmente quando confirmado pela tendência longa.",
+      "inefficiency": "Subreação a notícias e fluxo que persegue desempenho.",
+      "favorable": "Tendências persistentes.",
+      "unfavorable": "Reversões rápidas.",
+      "entry_exit": "Comprado se ROC(lookback) > threshold e preço > SMA(trend); vendido no simétrico; neutro caso contrário.",
+      "risks": "Quedas bruscas na virada; dependência de poucos períodos.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D1-03",
+      "strategy": "macd_momentum",
+      "series": "binance/perp/ETHUSDT/15m",
+      "direction": "long_short",
+      "variant": "trend",
+      "grid": {
+        "fast": [
+          8,
+          12,
+          16
+        ],
+        "slow": [
+          21,
+          26,
+          34
+        ],
+        "signal": [
+          5,
+          9
+        ]
+      },
+      "grid_size": 18,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.914356605065024,
+        "warmup_bars": 43,
+        "is_start_ms": 1577875500000,
+        "is_end_ms": 1704105900000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        4,
+        2,
+        1,
+        0
+      ],
+      "family": "Trend Following e Momentum",
+      "economic_rationale": "A aceleração do momentum antecede continuação de curto prazo porque participantes ancorados ajustam expectativas devagar.",
+      "inefficiency": "Ancoragem e ajuste lento.",
+      "favorable": "Tendências com aceleração.",
+      "unfavorable": "Ruído alto e inversões frequentes.",
+      "entry_exit": "Na direção de MACD − sinal; sempre posicionado após o aquecimento.",
+      "risks": "Giro alto e custos.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D1-04",
+      "strategy": "ema_crossover",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short",
+      "variant": "trend",
+      "grid": {
+        "fast": [
+          6,
+          12,
+          24,
+          48
+        ],
+        "slow": [
+          72,
+          120,
+          168,
+          240
+        ]
+      },
+      "grid_size": 16,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.8882044261921058,
+        "warmup_bars": 240,
+        "is_start_ms": 1578700800000,
+        "is_end_ms": 1704931200000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        4,
+        6,
+        1,
+        1
+      ],
+      "family": "Trend Following e Momentum",
+      "economic_rationale": "Tendências de cripto persistem porque a informação se difunde devagar e o fluxo segue o desempenho recente; o cruzamento de médias captura essa persistência.",
+      "inefficiency": "Subreação e comportamento de manada.",
+      "favorable": "Tendências longas e persistentes.",
+      "unfavorable": "Faixas laterais com cruzamentos repetidos.",
+      "entry_exit": "Posição na direção do sinal de EMA(fast) − EMA(slow); troca quando o sinal inverte.",
+      "risks": "Drawdowns em lateralização; giro e custos em timeframes curtos.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D1-05",
+      "strategy": "trend_following",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "grid": {
+        "lookback": [
+          6,
+          18,
+          42
+        ],
+        "trend": [
+          42,
+          84,
+          180
+        ],
+        "threshold": [
+          0.0,
+          0.03
+        ]
+      },
+      "grid_size": 18,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.8334474104494638,
+        "warmup_bars": 180,
+        "is_start_ms": 1580428800000,
+        "is_end_ms": 1706659200000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        4,
+        12,
+        1,
+        2
+      ],
+      "family": "Trend Following e Momentum",
+      "economic_rationale": "Momentum de série temporal: o retorno passado de médio prazo prevê o sinal do retorno futuro, principalmente quando confirmado pela tendência longa.",
+      "inefficiency": "Subreação a notícias e fluxo que persegue desempenho.",
+      "favorable": "Tendências persistentes.",
+      "unfavorable": "Reversões rápidas.",
+      "entry_exit": "Comprado se ROC(lookback) > threshold e preço > SMA(trend); vendido no simétrico; neutro caso contrário.",
+      "risks": "Quedas bruscas na virada; dependência de poucos períodos.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    },
+    {
+      "key": "D1-06",
+      "strategy": "macd_momentum",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short",
+      "variant": "trend",
+      "grid": {
+        "fast": [
+          8,
+          12,
+          16
+        ],
+        "slow": [
+          21,
+          26,
+          34
+        ],
+        "signal": [
+          5,
+          9
+        ]
+      },
+      "grid_size": 18,
+      "dropped_values": [],
+      "layout": {
+        "is_years": 4.0,
+        "oos_years": 1.9106776180698153,
+        "warmup_bars": 43,
+        "is_start_ms": 1577991600000,
+        "is_end_ms": 1704222000000,
+        "holdout_start_ms": 1764518400000
+      },
+      "priority": [
+        0,
+        4,
+        6,
+        1,
+        1
+      ],
+      "family": "Trend Following e Momentum",
+      "economic_rationale": "A aceleração do momentum antecede continuação de curto prazo porque participantes ancorados ajustam expectativas devagar.",
+      "inefficiency": "Ancoragem e ajuste lento.",
+      "favorable": "Tendências com aceleração.",
+      "unfavorable": "Ruído alto e inversões frequentes.",
+      "entry_exit": "Na direção de MACD − sinal; sempre posicionado após o aquecimento.",
+      "risks": "Giro alto e custos.",
+      "direction_note": "comprado e vendido",
+      "rejection_rule": "Reprovada se falhar em qualquer gate ou controle adicional do protocolo gravado no registro (Holm na família inteira do banco, Deflated Sharpe, Reality Check/SPA, custos 2x); INCONCLUSIVA com dados ou operações insuficientes. Critérios nunca são alterados depois."
+    }
+  ],
+  "not_selected_due_to_daily_cap": [
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/SOLUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/BTCUSDT/15m",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/BTCUSDT/1h",
+      "direction": "long_short"
+    }
+  ],
+  "dropped": [
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/ETHUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "ema_crossover",
+      "series": "binance/perp/SOLUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "trend_following",
+      "series": "binance/perp/ETHUSDT/1h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/BTCUSDT/4h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    },
+    {
+      "strategy": "macd_momentum",
+      "series": "binance/perp/SOLUSDT/1h",
+      "direction": "long_short",
+      "variant": "trend",
+      "reason": "já testada (memória)"
+    }
+  ],
+  "holdout_policy": "holdout nunca avaliado (protocolo exploratório)"
+}

@@ -1,0 +1,25 @@
+# Evidência de testes: suíte completa (sem rede) executada antes do empacotamento v0.9.0
+# Linux, Python 3.12.3, dependências de requirements-lock-py312.txt; data UTC 2026-12-05T20:49:54Z
+# Comando: python -m pytest -q -p no:cacheprovider
+# Não executado no Windows. No Windows, setup_windows.bat grava data\logs\pytest_windows.txt.
+
+........................................s............................... [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 61%]
+........................................................................ [ 81%]
+.......................................................sssss....         [100%]
+=============================== warnings summary ===============================
+tests/test_validation.py::test_result_is_deterministic_and_independent_of_workers
+tests/test_validation.py::test_result_is_deterministic_and_independent_of_workers
+tests/test_validation.py::test_result_is_deterministic_and_independent_of_workers
+tests/test_validation.py::test_result_is_deterministic_and_independent_of_workers
+  /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=3738) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_backtest_engine.py:383: Numba indisponível
+SKIPPED [4] tests/test_vbt_check.py:16: VectorBT não instalado
+SKIPPED [1] tests/test_vbt_check.py:26: VectorBT não instalado
+346 passed, 6 skipped, 2 deselected, 4 warnings in 377.04s (0:06:17)
+EXIT 0
