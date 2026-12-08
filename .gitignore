@@ -37,3 +37,4 @@ data/logs/
 # Claude Code: configuração pessoal e pacotes gerados
 .claude/settings.local.json
 ai-trading-research-lab.zip
+research/PROGRAM_7D/events.jsonl
